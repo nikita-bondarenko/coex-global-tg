@@ -1,0 +1,62 @@
+<template>
+  <div class="flex flex-col gap-[20px]">
+    <img class="w-full mb-[20px]" src="/img/webp/logo.webp" alt="Логотип">
+    <div class="max-w-[200px] mx-auto">
+      <TextHeading class="text-center mb-[5px]">COEX Exchange</TextHeading>
+      <TextLight class="text-center">Покупка и продажа криптовалюты
+        по выгодному курсу </TextLight>
+    </div>
+    <div class="" v-for="(buttonGroup, index) in pageContent" :key="index">
+      <TextBlock class="uppercase" v-if="buttonGroup.title">
+        <TextLight>{{ buttonGroup.title }}</TextLight>
+      </TextBlock>
+      <nav>
+        <ButtonNav :is-first-item="key === 0" :is-last-item="key === buttonGroup.buttons.length -1" v-for="(button, key) in buttonGroup.buttons" :key="key" :to="button.link">{{ button.text }}
+        </ButtonNav>
+      </nav>
+      <TextBlock>
+        <TextLight>{{ buttonGroup.remark }}</TextLight>
+      </TextBlock>
+    </div>
+  </div>
+
+</template>
+
+<script lang="ts" setup>
+type NavGroup = {
+  title?: string,
+  buttons: {
+    text: string,
+    link: string
+  }[],
+  remark?: string
+}
+
+const pageContent: NavGroup[] = [
+  { buttons: [{ text: 'Актуальные курсы', link: '/rates' }] },
+  {
+    title: 'Операции',
+    buttons: [
+      { text: 'Начать обмен', link: '/order' },
+      {
+        text: 'История обменов', link: '/story'
+      },
+      {
+        text: 'Вызов оператора',
+        link: '/call'
+      }
+    ],
+    remark: 'Вызов оператора переведёт вас на начальное окно чат бота “COEX Exchange Bot”.'
+  },
+  {
+    title: 'Дополнительно',
+    buttons: [
+      { text: 'FAQ', link: "/faq" },
+      { text: 'Реферальная программа', link: '/referal' }
+    ]
+  }
+]
+
+</script>
+
+<style></style>
