@@ -1,5 +1,5 @@
 <template>
-  <Select :options="cities || []" :value="currentCityOption" @select="onSelect"></Select>
+  <DynamicSelect :options="cities || []" :value="currentCityOption" @select="onSelect"></DynamicSelect>
 </template>
 
 <script lang="ts" setup>

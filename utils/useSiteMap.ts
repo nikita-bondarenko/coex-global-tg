@@ -54,9 +54,20 @@ const routes: Route[] = [
   },
   {
     title:'Валюта',
-    path: '/currency',
+    path: '/given-currency',
+    
+  },
+  {
+    title:'Валюта',
+    path: '/got-currency',
+    
+  },
+  {
+    title:'Подтвердите заявку',
+    path: '/confirm',
     
   }
+  
 
 ]
 

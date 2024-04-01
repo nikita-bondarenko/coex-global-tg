@@ -31,5 +31,9 @@ export default [
   {
     currencyName: 'AED',
     iconUrl: '/img/svg/aed.svg'
+  },
+  {
+    currencyName: 'USDT',
+    iconUrl: '/img/svg/usdt.svg'
   }
 ] as CurrencyIconRef[]

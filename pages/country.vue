@@ -1,5 +1,5 @@
 <template>
-  <Select :options="countries" :value="currentCountryOption" @select="onSelect"></Select>
+  <DynamicSelect :options="countries" :value="currentCountryOption" @select="onSelect"></DynamicSelect>
 </template>
 
 <script lang="ts" setup>
@@ -11,7 +11,6 @@ const onSelect = (name: string) => {
   const selectedCountry = ratesData.value.find(country => country.name === name)
   if (selectedCountry)
     store.setCity(selectedCountry.cities[0].name)
-  console.log(selectedCountry?.cities[0].name)
 }
 </script>
 

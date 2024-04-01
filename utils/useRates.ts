@@ -16,7 +16,7 @@ export type Currency = {
   name: string,
   ask: number,
   bid: number,
-  crypto?:boolean
+  crypto?: boolean
 }
 
 const rates: Rates = [
@@ -28,8 +28,8 @@ const rates: Rates = [
         currencies: [
           {
             name: 'RUB',
-            ask: 95,
-            bid: 94
+            ask: 80,
+            bid: 70
           },
           {
             name: 'USD',
@@ -44,7 +44,8 @@ const rates: Rates = [
           {
             name: 'USDT',
             ask: 1,
-            bid: 1
+            bid: 1,
+            crypto: true
           },
           {
             name: 'AED',
@@ -74,7 +75,8 @@ const rates: Rates = [
           {
             name: 'USDT',
             ask: 1,
-            bid: 1
+            bid: 1,
+          crypto: true
           },
           {
             name: 'AED',
@@ -104,7 +106,8 @@ const rates: Rates = [
           {
             name: 'USDT',
             ask: 1,
-            bid: 1
+            bid: 1,
+          crypto: true
           },
           {
             name: 'AED',
@@ -134,7 +137,8 @@ const rates: Rates = [
           {
             name: 'USDT',
             ask: 1,
-            bid: 1
+            bid: 1,
+          crypto: true
           },
           {
             name: 'AED',
@@ -169,7 +173,8 @@ const rates: Rates = [
           {
             name: 'USDT',
             ask: 1,
-            bid: 1
+            bid: 1,
+          crypto: true,
           },
           {
             name: 'AED',
@@ -199,7 +204,8 @@ const rates: Rates = [
           {
             name: 'USDT',
             ask: 1,
-            bid: 1
+            bid: 1,
+          crypto: true
           },
           {
             name: 'AED',
@@ -209,7 +215,7 @@ const rates: Rates = [
         ]
       },
       {
-        name: 'Аланьа',
+        name: 'Аланья',
         currencies: [
           {
             name: 'RUB',
@@ -229,7 +235,8 @@ const rates: Rates = [
           {
             name: 'USDT',
             ask: 1,
-            bid: 1
+            bid: 1,
+          crypto: true
           },
           {
             name: 'AED',
@@ -246,11 +253,7 @@ const rates: Rates = [
       {
         name: 'Дубай',
         currencies: [
-          {
-            name: 'RUB',
-            ask: 95,
-            bid: 94
-          },
+
           {
             name: 'USD',
             ask: 1,
@@ -264,7 +267,8 @@ const rates: Rates = [
           {
             name: 'USDT',
             ask: 1,
-            bid: 1
+            bid: 1,
+          crypto: true
           },
           {
             name: 'AED',
@@ -273,7 +277,7 @@ const rates: Rates = [
           },
         ]
       },
-     
+
     ]
   }
 ]

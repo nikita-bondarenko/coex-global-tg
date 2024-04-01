@@ -8,13 +8,14 @@
     </BlockRateCurrency>
 
   </BlockRateCurrencies>
-  <ButtonRateStart>Начать обмен</ButtonRateStart>
+  <ButtonMain to="/order">Начать обмен</ButtonMain>
 
 </template>
 
 <script lang="ts" setup>
+
 const store = useMyRatesStore()
-const { selectedCountry, selectedCity, currenciesWithIcons } = await storeToRefs(store)
+const { selectedCountry, selectedCity, currenciesWithIcons } =  storeToRefs(store)
 const countryIconUrl = computed(() => countryIcons.find(icon => icon.countryName === selectedCountry.value?.name)?.iconUrl)
 const countryName = computed(() => selectedCountry.value?.name)
 const cityName = computed(() => selectedCity.value?.name)

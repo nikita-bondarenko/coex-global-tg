@@ -1,0 +1,16 @@
+<template>
+  <DynamicSelect :options="gotCurrencyOptions || []" :value="currentCurrencyOption" @select="onSelect"></DynamicSelect>
+</template>
+
+<script lang="ts" setup>
+import { watch } from 'vue';
+
+const store = useMyRatesStore()
+const { gotCurrencyOptions, gotCurrency, selectedCity, givenCurrency } = storeToRefs(store)
+const currentCurrencyOption = computed(() => ({ name: gotCurrency.value?.name || '' }))
+const onSelect = (name: string) => {
+  store.setGotCurrency(name)
+}
+</script>
+
+<style></style>
