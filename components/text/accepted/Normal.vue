@@ -1,7 +1,6 @@
 <template>
-  <div>
-    story
-  </div>
+       <TextNormal class="text-center text-gray"><slot></slot></TextNormal>
+
 </template>
 
 <script lang="ts" setup>

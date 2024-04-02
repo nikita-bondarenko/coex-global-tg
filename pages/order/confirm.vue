@@ -4,19 +4,19 @@
       <TextBlock>
         <TextLight>РЕГИОН</TextLight>
       </TextBlock>
-      <ButtonNav :is-first-item="true" :is-last-item="false" :to="'/country'">{{ selectedCountry?.name }}
+      <ButtonNav :is-first-item="true" :is-last-item="false" :to="'/'">{{ selectedCountry?.name }}
       </ButtonNav>
-      <ButtonNav :is-first-item="false" :is-last-item="true" :to="'/city'">{{ selectedCity?.name }}
+      <ButtonNav :is-first-item="false" :is-last-item="true" :to="'/'">{{ selectedCity?.name }}
       </ButtonNav>
     </div>
     <DynamicCalculator @change-currencies="">
       <template #givenCurrencyInput>
-        <DynamicCalculatorInput :link="'/given-currency'" @set-value="" @set-is-input-focused="" :label="'вы отдаёте'"
+        <DynamicCalculatorInput :link="'/'" @set-value="" @set-is-input-focused="" :label="'вы отдаёте'"
           :currency-comment="givenCurrencyComment || ''" :currency-icon="givenCurrencyIcon || ''"
           :currency-name="givenCurrencyName || ''" :value="givenCurrencyAmount"></DynamicCalculatorInput>
       </template>
       <template #gotCurrencyInput>
-        <DynamicCalculatorInput :link="'/got-currency'" @set-value="" @set-is-input-focused="" :label="'вы получаете'"
+        <DynamicCalculatorInput :link="'/'" @set-value="" @set-is-input-focused="" :label="'вы получаете'"
           :currency-comment="gotCurrencyComment || ''" :currency-icon="gotCurrencyIcon || ''"
           :currency-name="gotCurrencyName || ''" :value="gotCurrencyAmount">
         </DynamicCalculatorInput>
@@ -26,7 +26,7 @@
       <TextLight class="uppercase pr-[70px]">Пожалуйста, проверьте введённую
         вами информацию</TextLight>
     </TextBlock>
-    <ButtonMain class="pointer-events-auto" to="/accepted">Оставить заявку</ButtonMain>
+    <ButtonMain class="pointer-events-auto" to="/order/accepted">Оставить заявку</ButtonMain>
 
   </BlockBody>
 </template>

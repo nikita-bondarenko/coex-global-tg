@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
 import type { Country, Rates } from '~/utils/useRates'
+import type { StoryTimeOption } from '~/utils/useStoryTimeOptions'
 
 export const useMyRatesStore = defineStore({
   id: 'myRatesStore',
@@ -11,6 +12,8 @@ export const useMyRatesStore = defineStore({
     gotCurrencyAmount: 0,
     givenCurrency: null as Currency | null,
     gotCurrency: null as Currency | null,
+    selectedStoryTime: null as StoryTimeOption | null,
+    selectedStoryCurrency: null as Currency | null
 
   }),
   getters: {
@@ -22,7 +25,9 @@ export const useMyRatesStore = defineStore({
       return (state.givenCurrency?.crypto !== currency.crypto) && !!currency.bid
     }),
     givenCurrencyOptions: (state) => state.selectedCity?.currencies.filter(currency => currency.ask).map(currency => ({ name: currency.name })),
-    gotCurrencyOptions: (state) => state.selectedCity?.currencies.filter(currency => (currency.crypto !== state.givenCurrency?.crypto) && currency.bid).map(currency => ({ name: currency.name }))
+    gotCurrencyOptions: (state) => state.selectedCity?.currencies.filter(currency => (currency.crypto !== state.givenCurrency?.crypto) && currency.bid).map(currency => ({ name: currency.name })),
+    currentStoryTime: (state) => state.selectedStoryTime || useStoryTimeOptions()[0],
+    currentStoryCurrency: (state) => state.selectedStoryCurrency || state.selectedCity?.currencies[0],
 
   },
   actions: {
@@ -44,19 +49,14 @@ export const useMyRatesStore = defineStore({
     },
     setGivenCurrency(name: string) {
       const currentCurrency = this.selectedCity?.currencies.find(currency => currency.name === name)
-      if (currentCurrency && currentCurrency.ask && this.gotCurrency?.bid)  {
-      this.givenCurrency = currentCurrency
-      // const newGotCurrencyAmount = useRoundAmout(this.givenCurrencyAmount * currentCurrency?.ask  / this.gotCurrency?.bid)
-      // this.gotCurrencyAmount = newGotCurrencyAmount
-      // console.log(newGotCurrencyAmount)
-    }
+      if (currentCurrency && currentCurrency.ask && this.gotCurrency?.bid) {
+        this.givenCurrency = currentCurrency
+      }
     },
     setGotCurrency(name: string) {
       const currentCurrency = this.selectedCity?.currencies.find(currency => currency.name === name)
-      if (currentCurrency && currentCurrency.bid && this.givenCurrency?.ask)  {
+      if (currentCurrency && currentCurrency.bid && this.givenCurrency?.ask) {
         this.gotCurrency = currentCurrency
-        // const newGotCurrencyAmount = useRoundAmout(this.givenCurrencyAmount * currentCurrency?.bid / this.givenCurrency?.ask)
-        // this.gotCurrencyAmount = newGotCurrencyAmount
       }
 
     }

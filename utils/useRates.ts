@@ -9,7 +9,8 @@ export type Country = {
 
 export type City = {
   name: string,
-  currencies: Currency[]
+  currencies: Currency[],
+  short: string
 }
 
 export type Currency = {
@@ -25,6 +26,7 @@ const rates: Rates = [
     cities: [
       {
         name: 'Москва',
+        short: 'МСК',
         currencies: [
           {
             name: 'RUB',
@@ -56,6 +58,7 @@ const rates: Rates = [
       },
       {
         name: 'Новосибирск',
+        short: 'НСБ',
         currencies: [
           {
             name: 'RUB',
@@ -87,6 +90,7 @@ const rates: Rates = [
       },
       {
         name: 'Санкт-Петербург',
+        short: 'СПБ',
         currencies: [
           {
             name: 'RUB',
@@ -118,6 +122,7 @@ const rates: Rates = [
       },
       {
         name: 'Воронеж',
+        short: 'ВРН',
         currencies: [
           {
             name: 'RUB',
@@ -154,6 +159,7 @@ const rates: Rates = [
     cities: [
       {
         name: 'Стамбул',
+        short: 'СТМ',
         currencies: [
           {
             name: 'RUB',
@@ -185,6 +191,7 @@ const rates: Rates = [
       },
       {
         name: 'Анталия',
+        short: 'АНТ',
         currencies: [
           {
             name: 'RUB',
@@ -216,6 +223,7 @@ const rates: Rates = [
       },
       {
         name: 'Аланья',
+        short: 'АЛН',
         currencies: [
           {
             name: 'RUB',
@@ -252,6 +260,7 @@ const rates: Rates = [
     cities: [
       {
         name: 'Дубай',
+        short: 'ДБ',
         currencies: [
 
           {

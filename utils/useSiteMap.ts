@@ -9,7 +9,7 @@ const routes: Route[] = [
   },
   {
     title:'Оператор',
-    path: '/call',
+    path: '/operator',
 
   },
   {
@@ -19,7 +19,7 @@ const routes: Route[] = [
   },
   {
     title:'Подтвердите заявку',
-    path: '/confirm',
+    path: '/order/confirm',
     
   },
   {
@@ -43,6 +43,16 @@ const routes: Route[] = [
     
   },
   {
+    title:'Валюта',
+    path: '/story/currency',
+    
+  },
+  {
+    title:'Время',
+    path: '/story/time',
+    
+  },
+  {
     title:'Страна',
     path: '/country',
     
@@ -54,17 +64,17 @@ const routes: Route[] = [
   },
   {
     title:'Валюта',
-    path: '/given-currency',
+    path: '/order/currency/given',
     
   },
   {
     title:'Валюта',
-    path: '/got-currency',
+    path: '/order/currency/got',
     
   },
   {
     title:'Подтвердите заявку',
-    path: '/confirm',
+    path: '/order/confirm',
     
   }
   

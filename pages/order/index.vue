@@ -11,20 +11,20 @@
     </div>
     <DynamicCalculator @change-currencies="changeCurrencies">
       <template #givenCurrencyInput>
-        <DynamicCalculatorInput :link="'/given-currency'" @set-value="setGivenCurrencyAmount"
+        <DynamicCalculatorInput :link="'/order/currency/given'" @set-value="setGivenCurrencyAmount"
           @set-is-input-focused="setIsGivenCurrencyInputFocused" :label="'вы отдаёте'"
           :currency-comment="givenCurrencyComment || ''" :currency-icon="givenCurrencyIcon || ''"
           :currency-name="givenCurrencyName || ''" :value="givenCurrencyAmount"></DynamicCalculatorInput>
       </template>
       <template #gotCurrencyInput>
-        <DynamicCalculatorInput :link="'/got-currency'" @set-value="setGotCurrencyAmount"
+        <DynamicCalculatorInput :link="'/order/currency/got'" @set-value="setGotCurrencyAmount"
           @set-is-input-focused="setIsGotCurrencyInputFocused" :label="'вы получаете'"
           :currency-comment="gotCurrencyComment || ''" :currency-icon="gotCurrencyIcon || ''"
           :currency-name="gotCurrencyName || ''" :value="gotCurrencyAmount">
         </DynamicCalculatorInput>
       </template>
     </DynamicCalculator>
-    <ButtonMain to="/confirm">Далее</ButtonMain>
+    <ButtonMain to="/order/confirm">Далее</ButtonMain>
 
   </BlockBody>
 </template>

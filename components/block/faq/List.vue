@@ -1,6 +1,6 @@
 <template>
-  <div>
-    accepted
+  <div class="flex flex-col gap-[7px]"> 
+    <slot></slot>
   </div>
 </template>
 

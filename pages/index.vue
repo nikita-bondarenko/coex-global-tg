@@ -43,7 +43,7 @@ const pageContent: NavGroup[] = [
       },
       {
         text: 'Вызов оператора',
-        link: '/call'
+        link: '/operator'
       }
     ],
     remark: 'Вызов оператора переведёт вас на начальное окно чат бота “COEX Exchange Bot”.'
