@@ -1,7 +1,6 @@
 <template>
     <ButtonRateSelect to="/country">
-      <div class="flex items-center gap-[5px] ">
-        <img class="w-[19px] h-[18px]" v-show="!!iconUrl" :src="iconUrl" alt="Флаг">
+      <div class="flex items-center gap-[5px] "><ImgCountry :icon="iconUrl"></ImgCountry>
         <TextRateSelect><slot></slot></TextRateSelect>
       </div>
     </ButtonRateSelect>

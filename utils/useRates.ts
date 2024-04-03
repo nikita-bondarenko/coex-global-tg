@@ -255,6 +255,143 @@ const rates: Rates = [
       }
     ]
   },
+  
+  {
+    name: 'Грузия',
+    cities: [
+      {
+        name: 'Тбилиси',
+        short: 'ДБ',
+        currencies: [
+
+          {
+            name: 'USD',
+            ask: 1,
+            bid: 1
+          },
+          {
+            name: 'EUR',
+            ask: 0.9,
+            bid: 0.8
+          },
+          {
+            name: 'USDT',
+            ask: 1,
+            bid: 1,
+          crypto: true
+          },
+          {
+            name: 'AED',
+            ask: 4,
+            bid: 3.5
+          },
+        ]
+      },
+
+    ]
+  },
+  {
+    name: 'Индонезия',
+    cities: [
+      {
+        name: 'Бали',
+        short: 'ДБ',
+        currencies: [
+
+          {
+            name: 'USD',
+            ask: 1,
+            bid: 1
+          },
+          {
+            name: 'EUR',
+            ask: 0.9,
+            bid: 0.8
+          },
+          {
+            name: 'USDT',
+            ask: 1,
+            bid: 1,
+          crypto: true
+          },
+          {
+            name: 'AED',
+            ask: 4,
+            bid: 3.5
+          },
+        ]
+      },
+
+    ]
+  },
+  {
+    name: 'Армения',
+    cities: [
+      {
+        name: 'Ереван',
+        short: 'ДБ',
+        currencies: [
+
+          {
+            name: 'USD',
+            ask: 1,
+            bid: 1
+          },
+          {
+            name: 'EUR',
+            ask: 0.9,
+            bid: 0.8
+          },
+          {
+            name: 'USDT',
+            ask: 1,
+            bid: 1,
+          crypto: true
+          },
+          {
+            name: 'AED',
+            ask: 4,
+            bid: 3.5
+          },
+        ]
+      },
+
+    ]
+  },
+  {
+    name: 'Кипр',
+    cities: [
+      {
+        name: 'Никосия',
+        short: 'ДБ',
+        currencies: [
+
+          {
+            name: 'USD',
+            ask: 1,
+            bid: 1
+          },
+          {
+            name: 'EUR',
+            ask: 0.9,
+            bid: 0.8
+          },
+          {
+            name: 'USDT',
+            ask: 1,
+            bid: 1,
+          crypto: true
+          },
+          {
+            name: 'AED',
+            ask: 4,
+            bid: 3.5
+          },
+        ]
+      },
+
+    ]
+  },
   {
     name: 'ОАЭ',
     cities: [
@@ -288,7 +425,7 @@ const rates: Rates = [
       },
 
     ]
-  }
+  },
 ]
 
 export default () => {

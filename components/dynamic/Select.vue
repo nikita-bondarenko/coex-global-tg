@@ -1,6 +1,6 @@
 <template>
-  <ButtonOption :class="{'pointer-events-none': value.name === option.name}" @click.prevent="onClick(option)" v-for="(option, index) in options" :key="option.name"
-    :is-first-item="index === 0" :is-last-item="index === options.length - 1" :is-current="value.name === option.name">
+  <ButtonOption :class="{'pointer-events-none': value?.name === option.name}" @click.prevent="onClick(option)" v-for="(option, index) in options" :key="option.name"
+    :is-first-item="index === 0" :is-last-item="index === options.length - 1" :is-current="value?.name === option.name">
     {{ option.name }}
   </ButtonOption>
 </template>
@@ -13,7 +13,7 @@ type Option = {
 
 type Props = {
   options: Option[],
-  value: Option
+  value?: Option
 }
 const props = defineProps<Props>()
 const emits = defineEmits<{
