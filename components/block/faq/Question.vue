@@ -1,5 +1,5 @@
 <template>
-  <div ref="content" class="pb-[16px] bg-dark relative">
+  <div ref="content" class="pb-[16px] bg-dark relative pr-[30px]">
     <TextNormal>
       <slot></slot>
     </TextNormal>

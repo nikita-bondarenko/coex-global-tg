@@ -23,7 +23,7 @@
       </template>
     </DynamicCalculator>
     <TextBlock>
-      <TextLight class="uppercase pr-[70px]">Пожалуйста, проверьте введённую
+      <TextLight class="uppercase pr-[70px] text-white tracking-[0.07px]">Пожалуйста, проверьте введённую
         вами информацию</TextLight>
     </TextBlock>
     <ButtonMain class="pointer-events-auto" to="/order/accepted">Оставить заявку</ButtonMain>

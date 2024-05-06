@@ -1,12 +1,16 @@
 <template>
+  <div class="flex flex-col mt-[-20px]">
+    <button @click="emits('changeCurrencies')" class=" gap-[10px] rounded-[5px] flex items-center  justify-end my-[5px]  h-[30px]">
+      <TextLight class="uppercase">Сменить</TextLight><SvgChangeBetween></SvgChangeBetween>
+    </button>
+  
   <BlockCommon class="pt-[20px] pb-[9px] px-[16px]">
     <slot class="" name="givenCurrencyInput"></slot>
-    <button @click="emits('changeCurrencies')" class="bg-white rounded-[5px] flex items-center justify-center mt-[7px] mb-[13px] h-[30px] w-full">
-      <SvgChangeBetween></SvgChangeBetween>
-    </button>
+    <span  class=" block h-[0.5px] w-[calc(100%+16px)] mt-[10px] mb-[7px] mr-[-16px] bg-[#3D3D3E] ml-auto"></span>
+
     <slot name="gotCurrencyInput"></slot>
   </BlockCommon>
-
+</div>
 
 </template>
 

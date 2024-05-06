@@ -51,8 +51,8 @@ const pageContent: NavGroup[] = [
   {
     title: 'Дополнительно',
     buttons: [
-      { text: 'FAQ', link: "/faq" },
-      { text: 'Реферальная программа', link: '/referal' }
+      { text: 'FAQ', link: "/faq" }
+ 
     ]
   }
 ]
