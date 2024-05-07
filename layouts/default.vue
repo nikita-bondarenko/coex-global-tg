@@ -11,10 +11,10 @@
             <TextHeader v-show="!!pageName"
                 class="whitespace-nowrap col-[2/3] font-semibold text-center justify-self-center">{{ pageName }}
             </TextHeader>
-            <button @click.stop="toggleList" class="col-[3/4] justify-self-end">
+            <button v-if="isHomePage" @click.stop="toggleList" class="col-[3/4] justify-self-end">
                 <SvgBar></SvgBar>
             </button>
-            <div @click.stop class="absolute z-50 top-[160%] right-[16px] flex flex-col"
+            <div v-if="isHomePage" @click.stop class="absolute z-50 top-[160%] right-[16px] flex flex-col"
                 :class="{ 'opacity-0 pointer-events-none': !isListVisible, 'opacity-100 pointer-events-auto': isListVisible }">
                 <ButtonTopBar @click="refreshButtonClick" :is-first-item="true" :is-last-item="false">
                     <span>Обновить страницу</span>

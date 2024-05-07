@@ -1,7 +1,7 @@
 <template>
   <div class="overflow-hidden transition-all" :style="`height: ${isOpen ? contentHeight : 0}px`">
     <div  ref="content"  class="bg-dark relative py-[16px] ">
-      <span class="block text-[12px] leading-[15px] text-gray" v-html="text"></span>
+      <span class="block text-[16px] leading-[20px] text-gray" v-html="text"></span>
     </div>
   </div>
 </template>
