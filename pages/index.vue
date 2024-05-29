@@ -12,7 +12,7 @@
         <TextLight>{{ buttonGroup.title }}</TextLight>
       </TextBlock>
       <nav>
-        <ButtonNav @click="button.link === '/operator' ? goToOperator : ''" :is-first-item="key === 0" :is-last-item="key === buttonGroup.buttons.length -1" v-for="(button, key) in buttonGroup.buttons" :key="key" :to="button.link">{{ button.text }}
+        <ButtonNav @click.prevent="!button.link  ? goToOperator : ''" :is-first-item="key === 0" :is-last-item="key === buttonGroup.buttons.length -1" v-for="(button, key) in buttonGroup.buttons" :key="key" :to="button.link">{{ button.text }}
         </ButtonNav>
       </nav>
       <TextBlock>
@@ -28,7 +28,7 @@ type NavGroup = {
   title?: string,
   buttons: {
     text: string,
-    link: string
+    link: string | null
   }[],
   remark?: string
 }
@@ -47,7 +47,7 @@ const pageContent: NavGroup[] = [
       },
       {
         text: 'Вызов оператора',
-        link: '/operator'
+        link: null
       }
     ],
     remark: 'Вызов оператора переведёт вас на начальное окно чат бота “COEX Exchange Bot”.'
