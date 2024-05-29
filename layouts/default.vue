@@ -9,6 +9,7 @@
                 </span>
             </button>
             {{ route.fullPath }}
+            {{ showUser() }}
             <TextHeader v-show="!!pageName"
                 class="whitespace-nowrap col-[2/3] font-semibold text-center justify-self-center">{{ pageName }}
             </TextHeader>
@@ -46,6 +47,10 @@ const isListVisible = ref(false)
 const closeApp = () => {
     //@ts-ignore
      window.Telegram.WebApp.close()
+}
+const showUser = () => {
+     //@ts-ignore
+    return JSON.stringify(window.Telegram.WebApp.initData)
 }
 
 const goBack = () => {
