@@ -7,7 +7,7 @@
         по выгодному курсу </TextLight>
     </div>
     {{ userId }}
-    {{ 'ответ:'response }}
+    {{ 'ответ:' + response }}
     <div class="" v-for="(buttonGroup, index) in pageContent" :key="index">
       <TextBlock class="uppercase" v-if="buttonGroup.title">
         <TextLight>{{ buttonGroup.title }}</TextLight>
