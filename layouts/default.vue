@@ -8,7 +8,6 @@
                     <TextHeader>Назад</TextHeader>
                 </span>
             </button>
-            {{ isHomePage}}
             <TextHeader v-show="!!pageName"
                 class="whitespace-nowrap col-[2/3] font-semibold text-center justify-self-center">{{ pageName }}
             </TextHeader>
@@ -30,8 +29,6 @@
         </div>
     </header>
     <main class="max-w-[390px] p-[16px] pb-[32px] mx-auto">
-        {{ showUser() }}
-
         <slot />
     </main>
 
@@ -49,9 +46,6 @@ const isListVisible = ref(false)
 const tg = window.Telegram.WebApp
 const closeApp = () => {
     tg.close()
-}
-const showUser = () => {
-    return JSON.stringify(tg)
 }
 
 const goBack = () => {

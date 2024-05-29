@@ -1,14 +1,16 @@
-export default async () => {
+import { BASE_URL } from "./config.ts"
+
+export default () => {
+  const response = ref('no response')
   //@ts-ignore
-  const userId = window.Telegram.WebApp.initData
-  console.log(userId)
+  const userId = window.Telegram.WebApp.initDataUnsafe.user.id
 
-// const res = await $fetch('', {
-//   method: "POST",
-//   body:{
-//     "user_id": 9223372036854776000
-//   }
-// })
+  const res = $fetch(BASE_URL + 'communication/create/', {
+    method: "POST",
+    body: {
+      "user_id": userId
+    }
+  }).then(res => response.value = JSON.stringify(res))
   
-
+  return { response }
 }
