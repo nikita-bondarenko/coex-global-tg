@@ -8,8 +8,7 @@
                     <TextHeader>Назад</TextHeader>
                 </span>
             </button>
-            {{ route.fullPath }}
-            {{ showUser() }}
+            {{ route.fullPath === '' }}
             <TextHeader v-show="!!pageName"
                 class="whitespace-nowrap col-[2/3] font-semibold text-center justify-self-center">{{ pageName }}
             </TextHeader>
@@ -30,6 +29,8 @@
         </div>
     </header>
     <main class="max-w-[390px] p-[16px] pb-[32px] mx-auto">
+        {{ showUser() }}
+
         <slot />
     </main>
 
