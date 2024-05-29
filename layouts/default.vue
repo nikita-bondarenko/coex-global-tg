@@ -8,10 +8,11 @@
                     <TextHeader>Назад</TextHeader>
                 </span>
             </button>
-            {{ route.fullPath + '' + typeof route.fullPath }}
+            {{ isHomePage}}
             <TextHeader v-show="!!pageName"
                 class="whitespace-nowrap col-[2/3] font-semibold text-center justify-self-center">{{ pageName }}
             </TextHeader>
+
             <button v-if="isHomePage" @click.stop="toggleList" class="col-[3/4] justify-self-end">
                 <SvgBar></SvgBar>
             </button>
@@ -40,18 +41,17 @@
 
 const route = useRoute()
 const router = useRouter()
-const isHomePage = computed(() => route.fullPath === '/')
+const isHomePage = computed(() => route.fullPath.includes('/#'))
 const pageName = computed(() => useSiteMap().find(page => page.path === route.fullPath)?.title)
 const isOrderAceptedPage = computed(() => route.fullPath === '/accepted')
 const isListVisible = ref(false)
-
-const closeApp = () => {
     //@ts-ignore
-     window.Telegram.WebApp.close()
+const tg = window.Telegram.WebApp
+const closeApp = () => {
+    tg.close()
 }
 const showUser = () => {
-     //@ts-ignore
-    return JSON.stringify(window.Telegram.WebApp.user)
+    return JSON.stringify(tg)
 }
 
 const goBack = () => {
