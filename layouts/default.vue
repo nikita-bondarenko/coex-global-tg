@@ -8,7 +8,7 @@
                     <TextHeader>Назад</TextHeader>
                 </span>
             </button>
-            {{ isHomePage }}
+            {{ route.fullPath }}
             <TextHeader v-show="!!pageName"
                 class="whitespace-nowrap col-[2/3] font-semibold text-center justify-self-center">{{ pageName }}
             </TextHeader>
