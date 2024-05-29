@@ -29,7 +29,7 @@ type NavGroup = {
   title?: string,
   buttons: {
     text: string,
-    link: string | null
+    link: string | undefined
   }[],
   remark?: string
 }
@@ -48,7 +48,7 @@ const pageContent: NavGroup[] = [
       },
       {
         text: 'Вызов оператора',
-        link: null
+        link: undefined
       }
     ],
     remark: 'Вызов оператора переведёт вас на начальное окно чат бота “COEX Exchange Bot”.'
