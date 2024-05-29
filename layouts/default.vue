@@ -8,7 +8,7 @@
                     <TextHeader>Назад</TextHeader>
                 </span>
             </button>
-            {{ route.fullPath === '' }}
+            {{ route.fullPath + '' + typeof route.fullPath }}
             <TextHeader v-show="!!pageName"
                 class="whitespace-nowrap col-[2/3] font-semibold text-center justify-self-center">{{ pageName }}
             </TextHeader>
@@ -51,7 +51,7 @@ const closeApp = () => {
 }
 const showUser = () => {
      //@ts-ignore
-    return JSON.stringify(window.Telegram.WebApp.initData)
+    return JSON.stringify(window.Telegram.WebApp.user)
 }
 
 const goBack = () => {
