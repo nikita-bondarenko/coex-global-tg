@@ -8,8 +8,9 @@
                     <TextHeader>Назад</TextHeader>
                 </span>
             </button>
+            {{ isHomePage }}
             <TextHeader v-show="!!pageName"
-                class="whitespace-nowrap col-[2/3] font-semibold text-center justify-self-center">{{ pageName }} {{ route.fullPath }}
+                class="whitespace-nowrap col-[2/3] font-semibold text-center justify-self-center">{{ pageName }}
             </TextHeader>
             <button v-if="isHomePage" @click.stop="toggleList" class="col-[3/4] justify-self-end">
                 <SvgBar></SvgBar>
