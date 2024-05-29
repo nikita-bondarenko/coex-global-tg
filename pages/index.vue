@@ -6,7 +6,8 @@
       <TextLight class="text-center">Покупка и продажа криптовалюты
         по выгодному курсу </TextLight>
     </div>
-    {{ response }}
+    {{ userId }}
+    {{ 'ответ:'response }}
     <div class="" v-for="(buttonGroup, index) in pageContent" :key="index">
       <TextBlock class="uppercase" v-if="buttonGroup.title">
         <TextLight>{{ buttonGroup.title }}</TextLight>
@@ -34,7 +35,7 @@ type NavGroup = {
 }
 
 
-const {response} = goToOperator()
+const {response, userId} = goToOperator()
 
 const pageContent: NavGroup[] = [
   { buttons: [{ text: 'Актуальные курсы', link: '/rates' }] },

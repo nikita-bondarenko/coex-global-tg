@@ -12,5 +12,5 @@ export default () => {
     }
   }).then(res => response.value = JSON.stringify(res))
   
-  return { response }
+  return { response, userId }
 }
