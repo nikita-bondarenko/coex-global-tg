@@ -6,4 +6,5 @@
 <script setup lang="ts">
 const store = useMyRatesStore()
 store.initCountryCityState()
+
 </script>

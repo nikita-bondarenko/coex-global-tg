@@ -41,8 +41,10 @@ const isHomePage = computed(() => route.fullPath === '/')
 const pageName = computed(() => useSiteMap().find(page => page.path === route.fullPath)?.title)
 const isOrderAceptedPage = computed(() => route.fullPath === '/accepted')
 const isListVisible = ref(false)
-const closeApp = () => {
 
+const closeApp = () => {
+    //@ts-ignore
+     window.Telegram.WebApp.close()
 }
 
 const goBack = () => {

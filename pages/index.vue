@@ -11,7 +11,7 @@
         <TextLight>{{ buttonGroup.title }}</TextLight>
       </TextBlock>
       <nav>
-        <ButtonNav :is-first-item="key === 0" :is-last-item="key === buttonGroup.buttons.length -1" v-for="(button, key) in buttonGroup.buttons" :key="key" :to="button.link">{{ button.text }}
+        <ButtonNav @click="button.link === '/operator' ? goToOperator : ''" :is-first-item="key === 0" :is-last-item="key === buttonGroup.buttons.length -1" v-for="(button, key) in buttonGroup.buttons" :key="key" :to="button.link">{{ button.text }}
         </ButtonNav>
       </nav>
       <TextBlock>
@@ -31,6 +31,9 @@ type NavGroup = {
   }[],
   remark?: string
 }
+
+
+
 
 const pageContent: NavGroup[] = [
   { buttons: [{ text: 'Актуальные курсы', link: '/rates' }] },
