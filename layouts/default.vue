@@ -35,6 +35,8 @@
 </template>
 
 <script lang="ts" setup>
+import closeApp from '~/utils/closeApp';
+
 
 const route = useRoute()
 const router = useRouter()
@@ -42,11 +44,7 @@ const isHomePage = computed(() => route.fullPath.includes('/#'))
 const pageName = computed(() => useSiteMap().find(page => page.path === route.fullPath)?.title)
 const isOrderAceptedPage = computed(() => route.fullPath === '/accepted')
 const isListVisible = ref(false)
-    //@ts-ignore
-const tg = window.Telegram.WebApp
-const closeApp = () => {
-    tg.close()
-}
+
 
 const goBack = () => {
     if (isHomePage.value) {

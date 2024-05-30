@@ -10,7 +10,8 @@ export type Country = {
 export type City = {
   name: string,
   currencies: Currency[],
-  short: string
+  short: string,
+  country?: string
 }
 
 export type Currency = {
@@ -79,7 +80,7 @@ const rates: Rates = [
             name: 'USDT',
             ask: 1,
             bid: 1,
-          crypto: true
+            crypto: true
           },
           {
             name: 'AED',
@@ -111,7 +112,7 @@ const rates: Rates = [
             name: 'USDT',
             ask: 1,
             bid: 1,
-          crypto: true
+            crypto: true
           },
           {
             name: 'AED',
@@ -143,7 +144,7 @@ const rates: Rates = [
             name: 'USDT',
             ask: 1,
             bid: 1,
-          crypto: true
+            crypto: true
           },
           {
             name: 'AED',
@@ -180,7 +181,7 @@ const rates: Rates = [
             name: 'USDT',
             ask: 1,
             bid: 1,
-          crypto: true,
+            crypto: true,
           },
           {
             name: 'AED',
@@ -212,7 +213,7 @@ const rates: Rates = [
             name: 'USDT',
             ask: 1,
             bid: 1,
-          crypto: true
+            crypto: true
           },
           {
             name: 'AED',
@@ -244,7 +245,7 @@ const rates: Rates = [
             name: 'USDT',
             ask: 1,
             bid: 1,
-          crypto: true
+            crypto: true
           },
           {
             name: 'AED',
@@ -255,7 +256,7 @@ const rates: Rates = [
       }
     ]
   },
-  
+
   {
     name: 'Грузия',
     cities: [
@@ -278,7 +279,7 @@ const rates: Rates = [
             name: 'USDT',
             ask: 1,
             bid: 1,
-          crypto: true
+            crypto: true
           },
           {
             name: 'AED',
@@ -312,7 +313,7 @@ const rates: Rates = [
             name: 'USDT',
             ask: 1,
             bid: 1,
-          crypto: true
+            crypto: true
           },
           {
             name: 'AED',
@@ -346,7 +347,7 @@ const rates: Rates = [
             name: 'USDT',
             ask: 1,
             bid: 1,
-          crypto: true
+            crypto: true
           },
           {
             name: 'AED',
@@ -380,7 +381,7 @@ const rates: Rates = [
             name: 'USDT',
             ask: 1,
             bid: 1,
-          crypto: true
+            crypto: true
           },
           {
             name: 'AED',
@@ -414,7 +415,7 @@ const rates: Rates = [
             name: 'USDT',
             ask: 1,
             bid: 1,
-          crypto: true
+            crypto: true
           },
           {
             name: 'AED',
@@ -427,7 +428,67 @@ const rates: Rates = [
     ]
   },
 ]
+type FetchedCity = {
+  "id": number,
+  "weight": number,
+  "country": string,
+  "city": string,
+  "city_short": string
 
-export default () => {
-  return rates
+}
+
+type FetchedCurrency = {
+
+  "weight": number,
+  "city": string,
+  "title_from": string,
+  "title_to": string,
+  "exchange_buy": number,
+  "exchange_sell": number
+
+}
+
+const usdt = {
+  name: 'USDT',
+  ask: 1,
+  bid: 1,
+  crypto: true
+}
+
+export default async () => {
+  const fetchedCities: FetchedCity[] = await $fetch(BASE_URL + 'cities/')
+  let countries = [] as Country[]
+  fetchedCities.forEach(city => {
+    if (countries.every(item => item.name !== city.country)) {
+      const country: Country = { name: city.country, cities: [] }
+      return countries.push(country)
+    }
+  })
+  const citiesWithCurrencies: City[] = await Promise.all(fetchedCities.map(async city => {
+    const fetchedCurrencies: FetchedCurrency[] = await $fetch(BASE_URL + 'exchange-rates/city/', {
+      method: "POST",
+      body: {
+        "city": city.city
+      }
+    })
+    const currencies: Currency[] = fetchedCurrencies.map(currency => ({ name: currency.title_to, ask: currency.exchange_buy, bid: currency.exchange_sell }))
+    currencies.push(usdt)
+    return {
+      country: city.country,
+      name: city.city,
+      short: city.city_short, currencies
+    } as City
+  }))
+  const countriesWithCities = countries.map(country => {
+    const citiesInCountry = [] as City[]
+    citiesWithCurrencies.forEach(city => {
+      if (country.name === city.country) {
+        citiesInCountry.push(city)
+      }
+    })
+    return { ...country, cities: citiesInCountry }
+  })
+
+  // console.log(countriesWithCities)
+  return countriesWithCities
 }

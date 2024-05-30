@@ -26,7 +26,7 @@
       <TextLight class="uppercase pr-[70px] text-white tracking-[0.07px]">Пожалуйста, проверьте введённую
         вами информацию</TextLight>
     </TextBlock>
-    <ButtonMain class="pointer-events-auto" to="/order/accepted">Оставить заявку</ButtonMain>
+    <ButtonMain @click="sendOrder" class="pointer-events-auto" to="/order/accepted">Оставить заявку</ButtonMain>
 
   </BlockBody>
 </template>
@@ -45,7 +45,25 @@ const givenCurrencyName = computed(() => givenCurrency?.value?.name)
 const gotCurrencyName = computed(() => gotCurrency?.value?.name)
 const givenCurrencyComment = computed(() => currencyComents.find(comment => comment.crypto === givenCurrency?.value?.crypto)?.comment)
 const gotCurrencyComment = computed(() => currencyComents.find(comment => comment.crypto === gotCurrency?.value?.crypto)?.comment)
-
+const sendOrder = async () => {
+  //@ts-ignore
+  const userId = window?.Telegram?.WebApp?.initDataUnsafe?.user?.id
+  const res = await $fetch(BASE_URL + 'prefill/create/', {
+    method: "POST",
+    body: {
+      "user_id": userId,
+      "country": selectedCountry?.value?.name,
+      "city": selectedCity?.value?.name,
+      "currency_give": givenCurrency?.value?.name,
+      "currency_receive": gotCurrency?.value?.name,
+      "amount_give": givenCurrencyAmount?.value,
+      "amount_receive": gotCurrencyAmount?.value,
+      "rate_give": givenCurrency?.value?.ask,
+      "rate_receive": gotCurrency?.value?.bid,
+    }
+  })
+  console.log(res)
+}
 
 </script>
 

@@ -7,7 +7,7 @@ export const useMyRatesStore = defineStore({
   state: () => ({
     selectedCountry: null as Country | null,
     selectedCity: null as City | null,
-    ratesData: useRates(),
+    ratesData: [] as Rates,
     givenCurrencyAmount: 100,
     gotCurrencyAmount: 0,
     givenCurrency: null as Currency | null,
@@ -41,9 +41,11 @@ export const useMyRatesStore = defineStore({
       if (currentCountry)
         this.selectedCountry = currentCountry
     },
-    initCountryCityState() {
-      const initCountry: Country = useRates()[0]
+    async initCountryCityState() {
+      const rates = await useRates()
+      const initCountry: Country = rates[0]
       const initCity: City = initCountry.cities[0]
+      this.ratesData = rates
       this.selectedCity = initCity
       this.selectedCountry = initCountry
     },

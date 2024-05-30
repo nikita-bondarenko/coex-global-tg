@@ -1,17 +1,17 @@
 <template>
   <div class="p-[16px] pb-0 rounded-[12px] bg-dark overflow-hidden">
-    <BlockFaqQuestion  @click="isAnswerOpen = !isAnswerOpen" :is-open="isAnswerOpen">{{ typograf.execute(question) }}
+    <BlockFaqQuestion  @click="isAnswerOpen = !isAnswerOpen" :is-open="isAnswerOpen">{{ typograf.execute(title) }}
     </BlockFaqQuestion>
-    <BlockFaqAnswer :text="typograf.execute(answer)" :is-open="isAnswerOpen" >
+    <BlockFaqAnswer :text="typograf.execute(description)" :is-open="isAnswerOpen" >
     </BlockFaqAnswer>
   </div>
 </template>
 
 <script lang="ts" setup>
-import type { Faq } from '~/pages/faq.vue';
+import type { FetchedFaq } from '~/pages/faq.vue';
 
 
-const props = defineProps<Faq>()
+const props = defineProps<FetchedFaq>()
 
 const isAnswerOpen = ref(false)
 

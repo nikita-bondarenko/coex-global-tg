@@ -1,3 +1,4 @@
+import closeApp from "./closeApp.js"
 import { BASE_URL } from "./config.ts"
 
 export default () => {
@@ -11,6 +12,6 @@ export default () => {
     body: {
       "user_id": userId
     }
-  }).then(res => console.log(res))
+  }).then(res => { closeApp()})
 
 }
