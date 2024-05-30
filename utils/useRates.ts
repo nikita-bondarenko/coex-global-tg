@@ -482,12 +482,12 @@ export default async () => {
   const countriesWithCities = countries.map(country => {
     const citiesInCountry = [] as City[]
     citiesWithCurrencies.forEach(city => {
-      if (country.name === city.country) {
+      if (country.name === city.country && city.currencies.length > 1) {
         citiesInCountry.push(city)
       }
     })
     return { ...country, cities: citiesInCountry }
-  })
+  }).filter(country => country.cities.length !== 0)
 
   // console.log(countriesWithCities)
   return countriesWithCities
