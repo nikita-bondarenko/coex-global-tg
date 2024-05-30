@@ -10,21 +10,24 @@
     </TextBlock>
     <BlockStoryOrderInfoItem :is-first-item="true">
     <span class="flex items-center gap-[10px]">
-      {{ givenCurrencyInfo }}
+      {{ `${amount_give} ${currency_give}` }}
       <SvgArrow></SvgArrow>
-      {{ gotCurrencyInfo }}
+      {{ `${amount_receive} ${currency_receive}` }}
     </span>
     </BlockStoryOrderInfoItem>
     <BlockStoryOrderInfoItem  :is-last-item="true">
-    {{ placeInfo }}
+    {{ `${country}, ${city}` }}
     </BlockStoryOrderInfoItem>
 
   </div>
 </template>
 
 <script lang="ts" setup>
-import type {OrderPerTime} from '~/composables/ordersPerTime'
-const props = defineProps<OrderPerTime>()
+import dayjs from 'dayjs';
+import type { OrderInfo } from '~/pages/story/index.vue';
+const props = defineProps<OrderInfo>()
+
+const date = dayjs(props.created_at).format('DD.MM.YYYY')
 </script>
 
 <style></style>

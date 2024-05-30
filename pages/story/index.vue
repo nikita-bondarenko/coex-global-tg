@@ -1,13 +1,17 @@
 <template>
   <BlockBody>
     <BlockStorySelectorBody>
+      
       <ButtonStorySelect v-for="(item, index) in selectorDataArr" :key="item.selectLabel"
         v-bind="{ ...item, isLastChild: index === selectorDataArr.length - 1 }">
       </ButtonStorySelect>
     </BlockStorySelectorBody>
-    <BlockStoryOrderInfo v-for="order in orders" :key="order.id" v-bind="order"></BlockStoryOrderInfo>
+    <TextBlock class="uppercase" v-if="isFilteredStoryEmpty">
+        <TextLight>Ничего не найдено</TextLight>
+      </TextBlock>
+    <BlockStoryOrderInfo v-else v-for="(order, index) in filteredStory" :key="index" v-bind="order"></BlockStoryOrderInfo>
   </BlockBody>
-  <ModalStoryEmpty :is-open="false"></ModalStoryEmpty>
+  <ModalStoryEmpty :is-open="isStoryEmty"></ModalStoryEmpty>
 </template>
 <script lang="ts" setup>
 const store = useMyRatesStore()
@@ -36,13 +40,36 @@ const selectorDataArr: StorySelectProps[] = [
   },
   {
     selectLabel: 'Город',
-    selectValue: selectedCity.value?.name || '',
+    selectValue: selectedCity.value?.short || '',
     linkUrl: '/city'
   }
 ]
 
 const orders = useOrdersPerTime()
+export type OrderInfo = {
+  "id": number,
+  "created_at": string,
+  "amount_give": number,
+  "currency_give": string,
+  "amount_receive": number,
+  "currency_receive": string,
+  "country": string,
+  "city": string
+}
+//@ts-ignore
+const userId = window?.Telegram?.WebApp?.initDataUnsafe?.user?.id
+const orderStory: OrderInfo[] = await $fetch(BASE_URL + 'history-prefill/', {
+  method: "POST",
+  body: {
+    user_id: userId
+  }
+})
+console.log('orderStory', orderStory)
+const isStoryEmty =!orderStory || orderStory.length === 0
 
+const filteredStory = orderStory.filter(order => (order.currency_give === currentStoryCurrency?.value?.name || order.currency_receive === currentStoryCurrency?.value?.name) && order.country === selectedCountry?.value?.name && order.city === selectedCity?.value?.name && order.created_at > currentStoryTime.value?.value)
+console.log('filteredStory', filteredStory)
+const isFilteredStoryEmpty = !filteredStory || filteredStory.length === 0
 </script>
 
 <style></style>

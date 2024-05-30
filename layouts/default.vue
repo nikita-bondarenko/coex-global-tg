@@ -28,8 +28,13 @@
             </div>
         </div>
     </header>
-    <main class="max-w-[390px] p-[16px] pb-[32px] mx-auto">
+    <main v-if="isUserId" class="max-w-[390px] p-[16px] pb-[32px] mx-auto">
         <slot />
+    </main>
+    <main v-else class="max-w-[390px] p-[16px] pb-[32px] mx-auto">
+        <TextBlock >
+            <TextNormal>Произошла ошибка.  Пожалуйста, откройте приложение заново.</TextNormal>
+        </TextBlock>
     </main>
 
 </template>
@@ -44,8 +49,8 @@ const isHomePage = computed(() => route.fullPath.includes('/#'))
 const pageName = computed(() => useSiteMap().find(page => page.path === route.fullPath)?.title)
 const isOrderAceptedPage = computed(() => route.fullPath === '/accepted')
 const isListVisible = ref(false)
-
-
+//@ts-ignore
+const isUserId = !window?.Telegram?.WebApp?.initDataUnsafe?.user?.id
 const goBack = () => {
     if (isHomePage.value) {
         closeApp()
