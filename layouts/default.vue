@@ -73,7 +73,8 @@ const refreshButtonClick = () => {
 
 const policyButtonClick = () => {
     toggleList()
-    navigateTo('https://transcendent-basbousa-e483de.netlify.app/docs/privacy.pdf')
+    //@ts-ignore
+    window.Telegram.WebApp.openLink('https://coex.global/docs/privacy.pdf');
 
 }
 
