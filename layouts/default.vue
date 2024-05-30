@@ -73,7 +73,7 @@ const refreshButtonClick = () => {
 
 const policyButtonClick = () => {
     toggleList()
-    navigateTo('/docs/privacy.pdf')
+    navigateTo('https://transcendent-basbousa-e483de.netlify.app/docs/privacy.pdf')
 
 }
 
