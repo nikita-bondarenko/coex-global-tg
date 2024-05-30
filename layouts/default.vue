@@ -17,11 +17,11 @@
             </button>
             <div v-if="isHomePage" @click.stop class="absolute z-50 top-[160%] right-[16px] flex flex-col"
                 :class="{ 'opacity-0 pointer-events-none': !isListVisible, 'opacity-100 pointer-events-auto': isListVisible }">
-                <ButtonTopBar @click="refreshButtonClick" :is-first-item="true" :is-last-item="false">
+                <!-- <ButtonTopBar @click="refreshButtonClick" :is-first-item="true" :is-last-item="false">
                     <span>Обновить страницу</span>
                     <SvgRefresh class="shrink-0"></SvgRefresh>
-                </ButtonTopBar>
-                <ButtonTopBar @click="policyButtonClick" :is-first-item="false" :is-last-item="true">
+                </ButtonTopBar> -->
+                <ButtonTopBar @click="policyButtonClick" :is-first-item="true" :is-last-item="true">
                     <span> Политика конфиденциальности</span>
                     <SvgBook class="shrink-0"></SvgBook>
                 </ButtonTopBar>
@@ -32,8 +32,8 @@
         <slot />
     </main>
     <main v-else class="max-w-[390px] p-[16px] pb-[32px] mx-auto">
-        <TextBlock >
-            <TextNormal>Произошла ошибка.  Пожалуйста, откройте приложение заново.</TextNormal>
+        <TextBlock>
+            <TextNormal>Произошла ошибка. Пожалуйста, откройте приложение заново.</TextNormal>
         </TextBlock>
     </main>
 
@@ -58,9 +58,9 @@ const goBack = () => {
     else {
         router.go(-1)
     }
-
-
 }
+//@ts-ignore
+window?.Telegram?.WebApp?.SettingsButton.hide()
 
 const toggleList = () => {
     isListVisible.value = !isListVisible.value
@@ -73,6 +73,7 @@ const refreshButtonClick = () => {
 
 const policyButtonClick = () => {
     toggleList()
+    navigateTo('/docs/privacy.pdf')
 
 }
 
