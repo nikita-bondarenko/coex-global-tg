@@ -41,8 +41,11 @@
 
 <script lang="ts" setup>
 import closeApp from '~/utils/closeApp';
-
-
+//@ts-ignore
+Telegram.WebApp.ready(function() {
+    //@ts-ignore
+    Telegram.WebApp.expand();
+});
 const route = useRoute()
 const router = useRouter()
 const isHomePage = computed(() => route.fullPath.includes('/#'))
