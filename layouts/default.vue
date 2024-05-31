@@ -44,6 +44,8 @@ import closeApp from '~/utils/closeApp';
 //@ts-ignore
 Telegram.WebApp.ready(function() {
     //@ts-ignore
+    console.log(Telegram.WebApp.isExpanded)
+    //@ts-ignore
     Telegram.WebApp.expand();
 });
 const route = useRoute()
