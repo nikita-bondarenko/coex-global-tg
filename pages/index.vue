@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-col gap-[20px]">
-    <img class="w-full mb-[20px] rounded-[20px]" src="/img/webp/bot.webp" alt="Логотип">
+    <img class="w-full mb-[20px] rounded-[10px]" src="/img/webp/bot.webp" alt="Логотип">
     <div class="max-w-[200px] mx-auto">
       <TextHeading class="text-center mb-[5px]">COEX Exchange</TextHeading>
       <TextLight class="text-center">Покупка и продажа криптовалюты
