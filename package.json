@@ -10,6 +10,7 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
+    "@babel/polyfill": "^7.12.1",
     "@pinia/nuxt": "^0.5.1",
     "dayjs": "^1.11.11",
     "nuxt": "^3.11.1",
