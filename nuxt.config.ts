@@ -13,6 +13,15 @@ export default defineNuxtConfig({
     }
   },
   ssr: true,
+  nitro: {
+    sourceMap: false,
+    prerender: {
+      concurrency: 1,
+      interval: 0,
+      crawlLinks: false,
+      retryDelay: 1000,
+    }
+  },
   devtools: { enabled: true },
   css: ['~/assets/css/main.css'],
   modules: ["@nuxt/image", ['@pinia/nuxt', { autoImports: ['defineStore', 'acceptHMRUpdate'] }],],

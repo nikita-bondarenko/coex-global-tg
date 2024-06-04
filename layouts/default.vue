@@ -28,7 +28,7 @@
             </div>
         </div>
     </header>
-    <main v-if="!isUserId" class="max-w-[390px] p-[16px] pb-[32px] mx-auto">
+    <main v-if="isUserId" class="max-w-[390px] p-[16px] pb-[32px] mx-auto">
         <slot />
     </main>
     <main v-else class="max-w-[390px] p-[16px] pb-[32px] mx-auto">
