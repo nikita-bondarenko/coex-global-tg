@@ -7,7 +7,7 @@
 const store = useMyRatesStore()
 await store.initCountryCityState()
     //@ts-ignore
-    // Telegram?.WebApp?.expand();
+    Telegram?.WebApp?.expand();
 
 
 </script>
