@@ -1,6 +1,7 @@
 <template>
-  <DynamicSelect :options="options" :value="currentOption" @select="onSelect"></DynamicSelect>
-
+  <PageBox>
+    <DynamicSelect :options="options" :value="currentOption" @select="onSelect"></DynamicSelect>
+  </PageBox>
 </template>
 
 <script lang="ts" setup>
@@ -14,7 +15,7 @@ const currentOption = computed(() => ({ name: currentStoryCurrency.value?.name |
 const onSelect = (name: string) => {
   const selectedCurrency = currencies.value?.find(time => time.name === name)
   if (selectedCurrency)
-  selectedStoryCurrency.value = selectedCurrency
+    selectedStoryCurrency.value = selectedCurrency
 }
 </script>
 

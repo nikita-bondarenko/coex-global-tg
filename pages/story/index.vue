@@ -1,4 +1,5 @@
 <template>
+  <PageBox>  
   <BlockBody>
     <BlockStorySelectorBody>
       
@@ -12,6 +13,7 @@
     <BlockStoryOrderInfo v-else v-for="(order, index) in filteredStory" :key="index" v-bind="order"></BlockStoryOrderInfo>
   </BlockBody>
   <ModalStoryEmpty :is-open="isStoryEmty"></ModalStoryEmpty>
+</PageBox>  
 </template>
 <script lang="ts" setup>
 const store = useMyRatesStore()

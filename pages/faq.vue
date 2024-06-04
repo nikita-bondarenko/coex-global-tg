@@ -1,4 +1,6 @@
 <template>
+    <PageBox>  
+
   <BlockBody>
     <BlockFaqList>
       <BlockFaqItem v-for="(item, index) in faqList" :key="index" v-bind="item"></BlockFaqItem>
@@ -6,6 +8,8 @@
     </BlockFaqList>
     <ButtonMain @click.prevent="goToOperator">Задать вопрос оператору</ButtonMain>
   </BlockBody>
+  </PageBox>  
+
 </template>
 
 <script lang="ts" setup>

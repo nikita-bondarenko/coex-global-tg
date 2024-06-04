@@ -1,5 +1,7 @@
 <template>
-  <DynamicSelectCountry :options="countriesOptions" :value="currentCountryOption" @select="onSelect"></DynamicSelectCountry>
+<PageBox>  
+  <DynamicSelectCountry  :options="countriesOptions" :value="currentCountryOption" @select="onSelect"></DynamicSelectCountry>
+</PageBox>
 </template>
 
 <script lang="ts" setup>

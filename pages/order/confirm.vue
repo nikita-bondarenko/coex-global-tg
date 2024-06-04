@@ -1,4 +1,5 @@
 <template>
+  <PageBox>  
   <BlockBody class="pointer-events-none">
     <div>
       <TextBlock>
@@ -29,6 +30,7 @@
     <ButtonMain @click="sendOrder" class="pointer-events-auto" to="/order/accepted">Оставить заявку</ButtonMain>
 
   </BlockBody>
+  </PageBox>  
 </template>
 
 <script lang="ts" setup>

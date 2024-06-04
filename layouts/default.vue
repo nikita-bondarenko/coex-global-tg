@@ -28,7 +28,7 @@
             </div>
         </div>
     </header>
-    <main v-if="isUserId" class="max-w-[390px] p-[16px] pb-[32px] mx-auto">
+    <main v-if="!isUserId" class="max-w-[390px] p-[16px] pb-[32px] mx-auto">
         <slot />
     </main>
     <main v-else class="max-w-[390px] p-[16px] pb-[32px] mx-auto">
@@ -58,8 +58,6 @@ const goBack = () => {
         router.go(-1)
     }
 }
-//@ts-ignore
-window?.Telegram?.WebApp?.SettingsButton.hide()
 
 const toggleList = () => {
     isListVisible.value = !isListVisible.value
@@ -73,7 +71,7 @@ const refreshButtonClick = () => {
 const policyButtonClick = () => {
     toggleList()
     //@ts-ignore
-    window.Telegram.WebApp.openLink('https://coex.global/docs/privacy.pdf');
+    window?.Telegram?.WebApp.openLink('https://coex.global/docs/privacy.pdf');
 
 }
 

@@ -1,4 +1,5 @@
 <template>
+<PageBox>  
   <BlockRateSelect>
     <ButtonRateSelectCountry :icon-url="countryIconUrl">{{ countryName }}</ButtonRateSelectCountry>
     <ButtonRateSelectCity>{{ cityName }}</ButtonRateSelectCity>
@@ -9,6 +10,7 @@
 
   </BlockRateCurrencies>
   <ButtonMain to="/order">Начать обмен</ButtonMain>
+</PageBox>  
 
 </template>
 
@@ -19,6 +21,7 @@ const { selectedCountry, selectedCity, currenciesWithIcons } =  storeToRefs(stor
 const countryIconUrl = computed(() => countryIcons.find(icon => icon.countryName === selectedCountry.value?.name)?.iconUrl)
 const countryName = computed(() => selectedCountry.value?.name)
 const cityName = computed(() => selectedCity.value?.name)
+
 </script>
 
 <style></style>

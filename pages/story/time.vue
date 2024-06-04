@@ -1,5 +1,7 @@
 <template>
-  <DynamicSelect :options="options" :value="currentOption" @select="onSelect"></DynamicSelect>
+    <PageBox>  
+  <DynamicSelect  :options="options" :value="currentOption" @select="onSelect"></DynamicSelect>
+</PageBox>  
 
 </template>
 

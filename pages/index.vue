@@ -1,5 +1,6 @@
 <template>
-  <div class="flex flex-col gap-[20px]">
+  <PageBox>  
+  <div  class="flex flex-col gap-[20px]">
     <img class="w-full mb-[20px] rounded-[10px]" src="/img/webp/bot.webp" alt="Логотип">
     <div class="max-w-[200px] mx-auto">
       <TextHeading class="text-center mb-[5px]">COEX Exchange</TextHeading>
@@ -11,7 +12,9 @@
         <TextLight>{{ buttonGroup.title }}</TextLight>
       </TextBlock>
       <nav>
-        <ButtonNav @click.prevent="!button.link  ? goToOperator() : ''" :is-first-item="key === 0" :is-last-item="key === buttonGroup.buttons.length -1" v-for="(button, key) in buttonGroup.buttons" :key="key" :to="button.link">{{ button.text }}
+        <ButtonNav @click.prevent="!button.link ? goToOperator() : ''" :is-first-item="key === 0"
+          :is-last-item="key === buttonGroup.buttons.length - 1" v-for="(button, key) in buttonGroup.buttons" :key="key"
+          :to="button.link">{{ button.text }}
         </ButtonNav>
       </nav>
       <TextBlock>
@@ -19,7 +22,7 @@
       </TextBlock>
     </div>
   </div>
-
+</PageBox>  
 </template>
 
 <script lang="ts" setup>
@@ -52,7 +55,7 @@ const pageContent: NavGroup[] = [
     title: 'Дополнительно',
     buttons: [
       { text: 'FAQ', link: "/faq" }
- 
+
     ]
   }
 ]

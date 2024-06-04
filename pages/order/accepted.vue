@@ -1,5 +1,6 @@
 <template>
-  <BlockAcceptedWindow>
+  <PageBox>  
+  <BlockAcceptedWindow :key="'accepted'">
     <template #order-info>
       <BlockAcceptedOrderInfo v-bind="orderInfoProps"></BlockAcceptedOrderInfo>
     </template>
@@ -10,6 +11,7 @@
       <ButtonSecondary to="/">В главное меню</ButtonSecondary>
     </template>
   </BlockAcceptedWindow>
+  </PageBox>  
 </template>
 
 <script lang="ts" setup>

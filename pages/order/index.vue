@@ -1,4 +1,5 @@
 <template>
+  <PageBox>  
   <BlockBody>
     <div>
       <TextBlock>
@@ -27,6 +28,7 @@
     <ButtonMain to="/order/confirm">Далее</ButtonMain>
 
   </BlockBody>
+  </PageBox>  
 </template>
 
 <script lang="ts" setup>

@@ -1,5 +1,7 @@
 <template>
+  <PageBox>  
   <DynamicSelect :options="gotCurrencyOptions || []" :value="currentCurrencyOption" @select="onSelect"></DynamicSelect>
+  </PageBox>  
 </template>
 
 <script lang="ts" setup>
