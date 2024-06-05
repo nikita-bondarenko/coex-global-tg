@@ -21,7 +21,7 @@ export type OrderInfoProps = {
 export default () => {
 
   const currencyComents = useCommentsForCurrency()
-const store = useMyRatesStore()
+const store = useMyExchangeStore()
 
 const { selectedCountry, selectedCity, givenCurrency, gotCurrency, givenCurrencyAmount, gotCurrencyAmount } = storeToRefs(store)
 const givenCurrencyComment = computed(() => currencyComents.find(comment => comment.crypto === givenCurrency?.value?.crypto)?.comment)

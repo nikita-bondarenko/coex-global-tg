@@ -2,9 +2,14 @@
   <PageBox>  
   <BlockBody>
     <BlockStorySelectorBody>
-      
-      <ButtonStorySelect v-for="(item, index) in selectorDataArr" :key="item.selectLabel"
-        v-bind="{ ...item, isLastChild: index === selectorDataArr.length - 1 }">
+  
+      <ButtonStorySelect :link-url="'/story/time'" :select-label="'Время'" :select-value="currentStoryTime?.short" :is-last-child="false">
+      </ButtonStorySelect>
+      <ButtonStorySelect :link-url="'/story/currency'" :select-label="'Валюта'" :select-value="currentStoryCurrency?.name || 'Все'" :is-last-child="false">
+      </ButtonStorySelect>
+      <ButtonStorySelect :link-url="'/story/country'" :select-label="'Страна'" :select-value="selectedCountry?.name || 'Все'" :is-last-child="false">
+      </ButtonStorySelect>
+      <ButtonStorySelect v-if="selectedCountry"  :link-url="'/story/city'" :select-label="'Город'" :select-value="selectedCity?.name || 'Все'" :is-last-child="true">
       </ButtonStorySelect>
     </BlockStorySelectorBody>
     <TextBlock class="uppercase" v-if="isFilteredStoryEmpty">
@@ -12,40 +17,19 @@
       </TextBlock>
     <BlockStoryOrderInfo v-else v-for="(order, index) in filteredStory" :key="index" v-bind="order"></BlockStoryOrderInfo>
   </BlockBody>
-  <ModalStoryEmpty :is-open="isStoryEmty"></ModalStoryEmpty>
+  <ModalStoryEmpty  :is-open="!isStoryEmty"></ModalStoryEmpty>
 </PageBox>  
 </template>
 <script lang="ts" setup>
-const store = useMyRatesStore()
+const store = useMyStoryStore()
 const { selectedCity, selectedCountry, currentStoryCurrency, currentStoryTime, selectedStoryCurrency } = storeToRefs(store)
 
 watch(() => selectedCity.value, (value) => {
   if (value?.currencies.every(currency => currency.name !== selectedStoryCurrency.value?.name)) {
-    selectedStoryCurrency.value = value?.currencies[0]
+    selectedStoryCurrency.value = null
   }
 }, { deep: true, immediate: true })
-const selectorDataArr: StorySelectProps[] = [
-  {
-    selectLabel: 'Время',
-    selectValue: currentStoryTime.value?.short,
-    linkUrl: '/story/time'
-  },
-  {
-    selectLabel: 'Валюта',
-    selectValue: currentStoryCurrency.value?.name || '',
-    linkUrl: '/story/currency'
-  },
-  {
-    selectLabel: 'Страна',
-    selectValue: selectedCountry.value?.name || '',
-    linkUrl: '/country'
-  },
-  {
-    selectLabel: 'Город',
-    selectValue: selectedCity.value?.short || '',
-    linkUrl: '/city'
-  }
-]
+
 
 const orders = useOrdersPerTime()
 export type OrderInfo = {
@@ -66,11 +50,23 @@ const orderStory: OrderInfo[] = await $fetch(BASE_URL + 'history-prefill/', {
     user_id: userId
   }
 })
-console.log('orderStory', orderStory)
 const isStoryEmty =!orderStory || orderStory.length === 0
+let filteredStory = orderStory
 
-const filteredStory = orderStory.filter(order => (order.currency_give === currentStoryCurrency?.value?.name || order.currency_receive === currentStoryCurrency?.value?.name) && order.country === selectedCountry?.value?.name && order.city === selectedCity?.value?.name && order.created_at > currentStoryTime.value?.value)
-console.log('filteredStory', filteredStory)
+if (currentStoryCurrency?.value) {
+  filteredStory = filteredStory.filter(order => order.currency_give === currentStoryCurrency?.value?.name || order.currency_receive === currentStoryCurrency?.value?.name)
+}
+
+if (selectedCountry) {
+  filteredStory = filteredStory.filter(order => order.country === selectedCountry?.value?.name)
+}
+
+if (selectedCity) {
+  filteredStory = filteredStory.filter(order => order.city === selectedCity?.value?.name)
+}
+
+filteredStory = filteredStory.filter(order => order.created_at > currentStoryTime.value?.value)
+
 const isFilteredStoryEmpty = !filteredStory || filteredStory.length === 0
 </script>
 

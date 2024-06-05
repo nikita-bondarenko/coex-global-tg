@@ -5,12 +5,12 @@
       <TextBlock>
         <TextLight>РЕГИОН</TextLight>
       </TextBlock>
-      <ButtonNav :is-first-item="true" :is-last-item="false" :to="'/country'">{{ selectedCountry?.name }}
+      <ButtonNav :is-first-item="true" :is-last-item="!selectedCountry" :to="'/order/country'">{{ selectedCountry?.name || 'Выберите страну' }}
       </ButtonNav>
-      <ButtonNav :is-first-item="false" :is-last-item="true" :to="'/city'">{{ selectedCity?.name }}
+      <ButtonNav v-if="selectedCountry" :is-first-item="false" :is-last-item="true" :to="'/order/city'">{{ selectedCity?.name || 'Выберите город' }}
       </ButtonNav>
     </div>
-    <DynamicCalculator @change-currencies="changeCurrencies">
+    <DynamicCalculator :class="{'disabled': !selectedCity}" @change-currencies="changeCurrencies">
       <template #givenCurrencyInput>
         <DynamicCalculatorInput :link="'/order/currency/given'" @set-value="setGivenCurrencyAmount"
           @set-is-input-focused="setIsGivenCurrencyInputFocused" :label="'вы отдаёте'"
@@ -25,8 +25,7 @@
         </DynamicCalculatorInput>
       </template>
     </DynamicCalculator>
-    <ButtonMain to="/order/confirm">Далее</ButtonMain>
-
+    <ButtonMain :class="{'disabled': !selectedCity}" to="/order/confirm">Далее</ButtonMain>
   </BlockBody>
   </PageBox>  
 </template>
@@ -36,11 +35,8 @@ import iconRefs from '~/utils/useIconsForCurrencies'
 
 const currencyComents = useCommentsForCurrency()
 
-const store = useMyRatesStore()
+const store = useMyExchangeStore()
 const { selectedCountry, selectedCity, firstGivenCurrency, firstGotCurrency, givenCurrency, gotCurrency, givenCurrencyAmount, gotCurrencyAmount } = storeToRefs(store)
-
-
-
 
 const givenCurrencyIcon = computed(() => iconRefs.find(ref => ref.currencyName === givenCurrency?.value?.name)?.iconUrl)
 const gotCurrencyIcon = computed(() => iconRefs.find(ref => ref.currencyName === gotCurrency?.value?.name)?.iconUrl)
@@ -90,7 +86,7 @@ const setGotCurrencyAmount = (value: number) => {
 
 watch(givenCurrencyAmount, (value) => {
   if (!isGotCurrencyInputFocused.value && givenCurrency.value?.ask && gotCurrency.value?.bid) {
-    const newGotCurrencyAmount = useRoundAmout(value * gotCurrency.value?.bid / givenCurrency.value?.ask)
+    const newGotCurrencyAmount = useRoundAmout(value * gotCurrency.value?.bid / givenCurrency.value?.ask,3)
     gotCurrencyAmount.value = newGotCurrencyAmount
 
   }
@@ -98,9 +94,8 @@ watch(givenCurrencyAmount, (value) => {
 )
 
 watch(gotCurrencyAmount, (value) => {
-
   if (!isGivenCurrencyInputFocused.value && givenCurrency.value?.ask && gotCurrency.value?.bid) {
-    const newGivenCurrencyAmount = useRoundAmout(value * givenCurrency.value?.ask / gotCurrency.value?.bid)
+    const newGivenCurrencyAmount = useRoundAmout(value * givenCurrency.value?.ask / gotCurrency.value?.bid, 3)
     givenCurrencyAmount.value = newGivenCurrencyAmount
 
   }
@@ -108,23 +103,27 @@ watch(gotCurrencyAmount, (value) => {
 )
 
 watch(selectedCity, (value) => {
+  if (!value) return
+
   givenCurrency.value = selectedCity.value?.currencies.find(currency => currency.name === givenCurrency.value?.name && !!currency.ask) || firstGivenCurrency.value || null
-  gotCurrency.value = selectedCity.value?.currencies.find(currency => currency.name === gotCurrency.value?.name && !!currency.ask) || firstGotCurrency.value || null
+  gotCurrency.value = selectedCity.value?.currencies.find(currency => currency.name === gotCurrency.value?.name && !!currency.bid) || firstGotCurrency.value || null
 
   if (!isGotCurrencyInputFocused.value && givenCurrency.value?.ask && gotCurrency.value?.bid) {
-    const newGotCurrencyAmount = useRoundAmout(givenCurrencyAmount.value * gotCurrency.value?.bid / givenCurrency.value?.ask)
+    const newGotCurrencyAmount = useRoundAmout(givenCurrencyAmount.value * gotCurrency.value?.bid / givenCurrency.value?.ask, 3)
     gotCurrencyAmount.value = newGotCurrencyAmount
 
   }
 
 }, { deep: true, immediate: true })
 
+
+
 watch(() => givenCurrency.value, (value) => {
   if (gotCurrency.value?.crypto === value?.crypto)
-
     gotCurrency.value = firstGotCurrency.value || null
+
     if (!isGotCurrencyInputFocused.value && givenCurrency.value?.ask && gotCurrency.value?.bid) {
-    const newGotCurrencyAmount = useRoundAmout(givenCurrencyAmount.value * gotCurrency.value?.bid / givenCurrency.value?.ask)
+    const newGotCurrencyAmount = useRoundAmout(givenCurrencyAmount.value * gotCurrency.value?.bid / givenCurrency.value?.ask, 3)
     gotCurrencyAmount.value = newGotCurrencyAmount
   }
 }, {deep: true, immediate: true})

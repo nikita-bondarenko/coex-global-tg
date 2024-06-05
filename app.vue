@@ -4,8 +4,14 @@
   </NuxtLayout>
 </template>
 <script setup lang="ts">
-const store = useMyRatesStore()
-await store.initCountryCityState()
+const ratesStore = useMyRatesStore()
+const exchangeStore = useMyExchangeStore()
+const storyStore = useMyStoryStore()
+const rates = await useRates()
+ ratesStore.initCountryCityState(rates)
+ exchangeStore.initCountryCityState(rates)
+ storyStore.initCountryCityState(rates)
+
     //@ts-ignore
     Telegram?.WebApp?.expand();
 

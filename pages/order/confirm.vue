@@ -38,7 +38,7 @@ import iconRefs from '~/utils/useIconsForCurrencies'
 
 const currencyComents = useCommentsForCurrency()
 
-const store = useMyRatesStore()
+const store = useMyExchangeStore()
 const { selectedCountry, selectedCity, givenCurrency, gotCurrency, givenCurrencyAmount, gotCurrencyAmount } = storeToRefs(store)
 
 const givenCurrencyIcon = computed(() => iconRefs.find(ref => ref.currencyName === givenCurrency?.value?.name)?.iconUrl)

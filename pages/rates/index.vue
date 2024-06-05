@@ -1,8 +1,8 @@
 <template>
 <PageBox>  
   <BlockRateSelect>
-    <ButtonRateSelectCountry :icon-url="countryIconUrl">{{ countryName }}</ButtonRateSelectCountry>
-    <ButtonRateSelectCity>{{ cityName }}</ButtonRateSelectCity>
+    <ButtonRateSelectCountry :to="'/rates/country'" :icon-url="countryIconUrl">{{ countryName }}</ButtonRateSelectCountry>
+    <ButtonRateSelectCity :to="'/rates/city'">{{ cityName }}</ButtonRateSelectCity>
   </BlockRateSelect>
   <BlockRateCurrencies>
     <BlockRateCurrency v-for="currency in currenciesWithIcons" :key="currency.name" :currency="currency">

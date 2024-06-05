@@ -41,8 +41,7 @@ export const useMyRatesStore = defineStore({
       if (currentCountry)
         this.selectedCountry = currentCountry
     },
-    async initCountryCityState() {
-      const rates = await useRates()
+    initCountryCityState(rates: Rates) {
       const initCountry: Country = rates[0]
       const initCity: City = initCountry.cities[0]
       this.ratesData = rates

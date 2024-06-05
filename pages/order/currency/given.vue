@@ -5,7 +5,7 @@
 </template>
 
 <script lang="ts" setup>
-const store = useMyRatesStore()
+const store = useMyExchangeStore()
 const { givenCurrencyOptions, givenCurrency } = storeToRefs(store)
 const currentCurrencyOption = computed(() => ({ name: givenCurrency.value?.name || '' }))
 const onSelect = (name: string) => {

@@ -9,7 +9,7 @@
 import { storeToRefs } from 'pinia';
 const timeOptions = useStoryTimeOptions()
 
-const store = useMyRatesStore()
+const store = useMyStoryStore()
 const { currentStoryTime, selectedStoryTime } = storeToRefs(store)
 const options = timeOptions.map(option => ({ name: option.name }))
 const currentOption = computed(() => ({ name: currentStoryTime.value.name }))

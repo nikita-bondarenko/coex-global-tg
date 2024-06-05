@@ -80,3 +80,6 @@ input[type="number"]::-webkit-outer-spin-button {
   opacity: 0;
   filter: blur(1rem);
 }
+.disabled {
+    @apply pointer-events-none opacity-50
+}
