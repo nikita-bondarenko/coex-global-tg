@@ -49,7 +49,7 @@ const pageName = computed(() => useSiteMap().find(page => page.path === route.fu
 const isOrderAceptedPage = computed(() => route.fullPath === '/accepted')
 const isListVisible = ref(false)
 //@ts-ignore
-const isUserId = !window?.Telegram?.WebApp?.initDataUnsafe?.user?.id
+const isUserId = window?.Telegram?.WebApp?.initDataUnsafe?.user?.id
 const goBack = () => {
     if (isHomePage.value) {
         closeApp()
