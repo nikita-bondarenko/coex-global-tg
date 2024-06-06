@@ -58,12 +58,12 @@ if (currentStoryCurrency?.value) {
 }
 console.log('currentStoryCurrency',filteredStory, orderStory)
 
-if (selectedCountry) {
+if (selectedCountry.value) {
   filteredStory = filteredStory.filter(order => order.country === selectedCountry?.value?.name)
 }
 console.log('selectedCountry',filteredStory, orderStory)
 
-if (selectedCity) {
+if (selectedCity.value) {
   filteredStory = filteredStory.filter(order => order.city === selectedCity?.value?.name)
 }
 console.log('selectedCity',filteredStory, orderStory)
