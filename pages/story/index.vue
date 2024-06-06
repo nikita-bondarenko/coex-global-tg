@@ -67,9 +67,11 @@ if (selectedCity) {
   filteredStory = filteredStory.filter(order => order.city === selectedCity?.value?.name)
 }
 console.log('selectedCity',filteredStory, orderStory)
+if (currentStoryTime.value) {
+  filteredStory = filteredStory.filter(order => order.created_at > currentStoryTime.value?.value)
 
-filteredStory = filteredStory.filter(order => order.created_at > currentStoryTime.value?.value)
-console.log(filteredStory, orderStory)
+}
+console.log(filteredStory, currentStoryTime.value?.value)
 
 const isFilteredStoryEmpty = !filteredStory || filteredStory.length === 0
 </script>
