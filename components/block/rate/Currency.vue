@@ -6,8 +6,8 @@
         :class="`block absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] w-[32px] h-[32px] bg-no-repeat bg-center bg-contain`" :style="`background-image: url('${currency.iconUrl}')`"></span>
       <TextNormal>USDT/{{ currency.name }}</TextNormal>
     </BlockCommon>
+    <BlockRateCurrencyValue>{{currency.bid  }}</BlockRateCurrencyValue>
     <BlockRateCurrencyValue>{{ currency.ask }}</BlockRateCurrencyValue>
-    <BlockRateCurrencyValue>{{ currency.bid }}</BlockRateCurrencyValue>
   </div>
 </template>
 <script lang="ts" setup>
