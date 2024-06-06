@@ -56,23 +56,19 @@ let filteredStory = orderStory
 if (currentStoryCurrency?.value) {
   filteredStory = filteredStory.filter(order => order.currency_give === currentStoryCurrency?.value?.name || order.currency_receive === currentStoryCurrency?.value?.name)
 }
-console.log('currentStoryCurrency',filteredStory, orderStory)
 
 if (selectedCountry.value) {
   filteredStory = filteredStory.filter(order => order.country === selectedCountry?.value?.name)
 }
-console.log('selectedCountry',filteredStory, orderStory)
 
 if (selectedCity.value) {
   filteredStory = filteredStory.filter(order => order.city === selectedCity?.value?.name)
 }
-console.log('selectedCity',filteredStory, orderStory)
 if (currentStoryTime.value) {
   filteredStory = filteredStory.filter(order => order.created_at > currentStoryTime.value?.value)
 
 }
-console.log(filteredStory, currentStoryTime.value?.value)
-
+filteredStory = filteredStory.sort((a,b) => a.created_at >b.created_at ? -1 : 1 )
 const isFilteredStoryEmpty = !filteredStory || filteredStory.length === 0
 </script>
 
