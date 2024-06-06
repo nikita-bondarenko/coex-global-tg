@@ -66,6 +66,7 @@ if (selectedCity) {
 }
 
 filteredStory = filteredStory.filter(order => order.created_at > currentStoryTime.value?.value)
+console.log(filteredStory)
 
 const isFilteredStoryEmpty = !filteredStory || filteredStory.length === 0
 </script>

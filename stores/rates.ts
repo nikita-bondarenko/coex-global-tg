@@ -42,7 +42,7 @@ export const useMyRatesStore = defineStore({
         this.selectedCountry = currentCountry
     },
     initCountryCityState(rates: Rates) {
-      const initCountry: Country = rates[0]
+      const initCountry: Country = rates.find(item => item.name === "Россия") || rates[0]
       const initCity: City = initCountry.cities[0]
       this.ratesData = rates
       this.selectedCity = initCity

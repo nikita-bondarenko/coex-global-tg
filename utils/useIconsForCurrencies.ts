@@ -35,5 +35,21 @@ export default [
   {
     currencyName: 'USDT',
     iconUrl: '/img/svg/usdt.svg'
+  },
+  {
+    currencyName: 'THB',
+    iconUrl: '/img/svg/THB.svg'
+  },
+  {
+    currencyName: 'AMD',
+    iconUrl: '/img/svg/AMD.svg'
+  },
+  {
+    currencyName: 'IDR',
+    iconUrl: '/img/svg/IDR.svg'
+  },
+  {
+    currencyName: 'GEL',
+    iconUrl: '/img/svg/GEL.svg'
   }
 ] as CurrencyIconRef[]

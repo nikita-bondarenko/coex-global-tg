@@ -1,8 +1,8 @@
 <template>
   <section class="flex flex-col gap-[30px] mb-[20px]">
     <BlockCommon class="px-[48px] py-[13px] flex items-center justify-between ">
-      <TextNormal>Продажа</TextNormal>
-      <TextNormal>Покупка</TextNormal>
+      <TextNormal>Продать</TextNormal>
+      <TextNormal>Купить</TextNormal>
     </BlockCommon>
     <slot></slot>
   </section>
