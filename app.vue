@@ -15,7 +15,7 @@ setInterval(async () => {
   const rates = await useRates()
   ratesStore.updateCountryCityState(rates)
   exchangeStore.updateCountryCityState(rates)
-},3000)
+},60000)
     //@ts-ignore
     Telegram?.WebApp?.expand();
 
