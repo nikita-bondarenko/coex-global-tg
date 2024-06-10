@@ -56,7 +56,15 @@ export const useMyExchangeStore = defineStore({
     },
     initCountryCityState(rates: Rates) {
       this.ratesData = rates
-
+    },
+    updateCountryCityState(rates: Rates) {
+      this.ratesData = rates
+      if (this.selectedCountry) {
+        this.setCountry(this.selectedCountry.name)
+      }
+      if (this.selectedCity) {
+        this.setCity(this.selectedCity.name)
+      }
     },
     setGivenCurrency(name: string) {
       const currentCurrency = this.selectedCity?.currencies.find(currency => currency.name === name)

@@ -97,14 +97,12 @@ watch(gotCurrencyAmount, (value) => {
   if (!isGivenCurrencyInputFocused.value && givenCurrency.value?.ask && gotCurrency.value?.bid) {
     const newGivenCurrencyAmount = useRoundAmout(value * givenCurrency.value?.ask / gotCurrency.value?.bid, 3)
     givenCurrencyAmount.value = newGivenCurrencyAmount
-
   }
 }, { immediate: true }
 )
 
 watch(selectedCity, (value) => {
   if (!value) return
-
   givenCurrency.value = selectedCity.value?.currencies.find(currency => currency.name === givenCurrency.value?.name && !!currency.ask) || firstGivenCurrency.value || null
   gotCurrency.value = selectedCity.value?.currencies.find(currency => currency.name === gotCurrency.value?.name && !!currency.bid) || firstGotCurrency.value || null
 
@@ -115,8 +113,6 @@ watch(selectedCity, (value) => {
   }
 
 }, { deep: true, immediate: true })
-
-
 
 watch(() => givenCurrency.value, (value) => {
   if (gotCurrency.value?.crypto === value?.crypto)

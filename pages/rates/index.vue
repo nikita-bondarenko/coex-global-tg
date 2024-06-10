@@ -18,6 +18,8 @@
 
 const store = useMyRatesStore()
 const { selectedCountry, selectedCity, currenciesWithIcons } =  storeToRefs(store)
+watch(currenciesWithIcons, (value) => {
+},{immediate:true,deep:true})
 const countryIconUrl = computed(() => countryIcons.find(icon => icon.countryName === selectedCountry.value?.name)?.iconUrl)
 const countryName = computed(() => selectedCountry.value?.name)
 const cityName = computed(() => selectedCity.value?.name)
