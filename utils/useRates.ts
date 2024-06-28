@@ -60,14 +60,16 @@ export default async () => {
       return countries.push(country)
     }
   })
+
+  const fetchedCurrencies: FetchedCurrency[] = await $fetch(BASE_URL + 'exchange-rates/')
   const citiesWithCurrencies: City[] = await Promise.all(fetchedCities.map(async city => {
-    const fetchedCurrencies: FetchedCurrency[] = await $fetch(BASE_URL + 'exchange-rates/city/', {
-      method: "POST",
-      body: {
-        "city": city.city
-      }
-    })
-    const currencies: Currency[] = fetchedCurrencies.sort((a, b) => a.weight > b.weight ? 1 : -1).map(currency => ({ name: currency.title_to, ask: currency.exchange_sell, bid: currency.exchange_buy }))
+   const currentCurrencies: FetchedCurrency[] = []
+   fetchedCurrencies.forEach(cur => {
+    if (city.city === cur.city) {
+      currentCurrencies.push(cur)
+    }
+   })
+    const currencies: Currency[] = currentCurrencies.sort((a, b) => a.weight > b.weight ? 1 : -1).map(currency => ({ name: currency.title_to, ask: currency.exchange_sell, bid: currency.exchange_buy }))
     currencies.push(usdt)
     return {
       country: city.country,
@@ -110,6 +112,6 @@ export default async () => {
       countriesWithCities[index].cities = sortedCities
     }
   })
-
+console.log(countriesWithCities)
   return countriesWithCities
 }
