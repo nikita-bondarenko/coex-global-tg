@@ -1,0 +1,49 @@
+name: Deploy to Server
+
+on:
+  push:
+    branches:
+      - main  # Укажите нужную ветку
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production  # Указание окружения помогает управлять секретами и условиями запуска
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3  # Обновлено до последней версии
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v3  # Обновлено до последней версии
+      with:
+        node-version: '18'
+        cache: 'npm'
+
+    - name: Clean
+      run: |
+        rm -rf node_modules
+        rm -f package-lock.json
+
+    - name: Install dependencies
+      run: npm install
+
+    - name: Build project
+      run: npm run generate
+
+    - name: Add known hosts
+      run: |
+        mkdir -p ~/.ssh
+        ssh-keyscan -H ${{ secrets.REMOTE_HOST }} >> ~/.ssh/known_hosts
+
+    - name: Deploy to server
+      env:
+        NODE_ENV: 'production'
+        SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        REMOTE_HOST: ${{ secrets.REMOTE_HOST }}
+        REMOTE_USER: ${{ secrets.REMOTE_USER }}
+      run: |
+        echo "$SSH_PRIVATE_KEY" | tr -d '\r' > private_key
+        chmod 600 private_key
+        rsync -avz --delete -e "ssh -i private_key" --exclude='.git' --exclude='node_modules' ./.output/public/ ${{ secrets.REMOTE_USER }}@${{ secrets.REMOTE_HOST }}:/www/wwwroot/mini-app.bart-group.com/public/  
+        rm private_key
