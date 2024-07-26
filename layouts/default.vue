@@ -41,7 +41,7 @@
 
 <script lang="ts" setup>
 import closeApp from '~/utils/closeApp';
-  
+
 const route = useRoute()
 const router = useRouter()
 const isHomePage = computed(() => route.fullPath.includes('/#'))
@@ -49,7 +49,7 @@ const pageName = computed(() => useSiteMap().find(page => page.path === route.fu
 const isOrderAceptedPage = computed(() => route.fullPath === '/accepted')
 const isListVisible = ref(false)
 const userStore = useMyUserStore()
-const {userId} = storeToRefs(userStore)
+const { userId } = storeToRefs(userStore)
 const isUserId = !!userId.value
 const goBack = () => {
     if (isHomePage.value) {
@@ -85,16 +85,17 @@ onMounted(() => {
 
         // Предупреждение пользователя
         const confirmationMessage = 'Хотите выйти? При выходе выставленные условия по сделке не сохранятся';
-        
+
         (e || window.event).returnValue = confirmationMessage; // Стандарт для старых браузеров
         return confirmationMessage; // Стандарт для новых браузеров
-        //@ts-ignore
-        window.Telegram.WebApp.onEvent("popupClosed", (e:any) => {
-            e.preventDefault(e)
-            console.log('popupClosed')
-        })
-});
 
+
+    });
+    //@ts-ignore
+    window.Telegram.WebApp.onEvent("popupClosed", (e: any) => {
+        e.preventDefault(e)
+        console.log('popupClosed')
+    })
 
 })
 
