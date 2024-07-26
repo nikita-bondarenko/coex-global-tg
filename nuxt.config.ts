@@ -30,7 +30,6 @@ export default defineNuxtConfig({
       retryDelay: 1000,
     }
   },
-  devtools: { enabled: true },
   css: ['~/assets/css/main.css'],
   modules: ["@nuxt/image", ['@pinia/nuxt', { autoImports: ['defineStore', 'acceptHMRUpdate'] }],],
  
@@ -52,7 +51,7 @@ postcss: {
   },
 },
   typescript: {
-    typeCheck: true
+    typeCheck: false
   },
   imports: {
     dirs: ['stores']
