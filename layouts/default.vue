@@ -48,8 +48,9 @@ const isHomePage = computed(() => route.fullPath.includes('/#'))
 const pageName = computed(() => useSiteMap().find(page => page.path === route.fullPath)?.title)
 const isOrderAceptedPage = computed(() => route.fullPath === '/accepted')
 const isListVisible = ref(false)
-//@ts-ignore
-const isUserId = window?.Telegram?.WebApp?.initDataUnsafe?.user?.id
+const userStore = useMyUserStore()
+const {userId} = storeToRefs(userStore)
+const isUserId = !!userId.value
 const goBack = () => {
     if (isHomePage.value) {
         closeApp()
@@ -79,6 +80,15 @@ onMounted(() => {
     document.body.addEventListener('click', (e) => {
         isListVisible.value = false
     })
+    window.addEventListener('beforeunload', function (e) {
+
+        // Предупреждение пользователя
+        const confirmationMessage = 'Хотите выйти? При выходе выставленные условия по сделке не сохранятся';
+        
+        (e || window.event).returnValue = confirmationMessage; // Стандарт для старых браузеров
+        return confirmationMessage; // Стандарт для новых браузеров
+    
+});
 })
 
 

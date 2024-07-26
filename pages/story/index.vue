@@ -23,15 +23,11 @@
 <script lang="ts" setup>
 const store = useMyStoryStore()
 const { selectedCity, selectedCountry, currentStoryCurrency, currentStoryTime, selectedStoryCurrency } = storeToRefs(store)
-
 watch(() => selectedCity.value, (value) => {
   if (value?.currencies.every(currency => currency.name !== selectedStoryCurrency.value?.name)) {
     selectedStoryCurrency.value = null
   }
 }, { deep: true, immediate: true })
-
-
-const orders = useOrdersPerTime()
 export type OrderInfo = {
   "id": number,
   "created_at": string,
@@ -42,12 +38,12 @@ export type OrderInfo = {
   "country": string,
   "city": string
 }
-//@ts-ignore
-const userId = window?.Telegram?.WebApp?.initDataUnsafe?.user?.id
+const userStore = useMyUserStore()
+const {userId} = storeToRefs(userStore)
 const orderStory: OrderInfo[] = await $fetch(BASE_URL + 'history-prefill/', {
   method: "POST",
   body: {
-    user_id: userId
+    user_id: userId.value
   }
 })
 const isStoryEmty =!orderStory || orderStory.length === 0

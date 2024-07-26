@@ -33,11 +33,6 @@ const routes: Route[] = [
     
   },
   {
-    title:'Реферал',
-    path: '/referal',
-    
-  },
-  {
     title:'История обменов',
     path: '/story',
     
@@ -76,8 +71,12 @@ const routes: Route[] = [
     title:'Подтвердите заявку',
     path: '/order/confirm',
     
-  }
-  
+  },
+  {
+    title:'Реферальная программа',
+    path: '/referral-program',
+    
+  },
 
 ]
 
