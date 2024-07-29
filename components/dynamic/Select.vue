@@ -7,7 +7,7 @@
 
 <script lang="ts" setup>
 
-type Option = {
+export type Option = {
   name: string
 }
 

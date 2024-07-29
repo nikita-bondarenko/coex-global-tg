@@ -112,6 +112,5 @@ export default async () => {
       countriesWithCities[index].cities = sortedCities
     }
   })
-console.log(countriesWithCities)
   return countriesWithCities
 }

@@ -12,15 +12,8 @@ export default defineNuxtConfig({
       ]
     }
   },
-  hooks: {
-    'build:before': () => {
-      if (process.server) {
-        //@ts-ignore
-        import('@babel/polyfill');
-      }
-    }
-  },
-  ssr: false,
+
+  ssr: true,
   nitro: {
     sourceMap: false,
     prerender: {
@@ -33,10 +26,7 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
   modules: ["@nuxt/image", ['@pinia/nuxt', { autoImports: ['defineStore', 'acceptHMRUpdate'] }],],
  
-  build: {
-  transpile: [/node_modules\/.*(module-name).*/],
 
-},
 vite: {
   build: {
     target: ['es2015', 'safari14']

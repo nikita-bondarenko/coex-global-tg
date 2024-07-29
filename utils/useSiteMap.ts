@@ -77,7 +77,18 @@ const routes: Route[] = [
     path: '/referral-program',
     
   },
-
+  {
+    title:'Вывод средств',
+    path: '/referral-program/withdrawal',
+  },
+  {
+    title:'Сеть',
+    path: '/referral-program/withdrawal/network',
+  },
+  {
+    title:'Мои кошельки',
+    path: '/referral-program/withdrawal/wallet',
+  },
 ]
 
 export default () => {
