@@ -6,7 +6,7 @@ import { navigateTo } from '#imports'
 
 export default defineNuxtRouteMiddleware((to, from) => {
   //@ts-ignore
-  useState('user').value = to.hash.user
+  useState('user').value = to.query
   // const runtimeConfig = useRuntimeConfig()
   // const tgBotToken = runtimeConfig.tgBotToken as string
 
@@ -46,3 +46,6 @@ export default defineNuxtRouteMiddleware((to, from) => {
   //   return navigateTo('/error')
   // }
 })
+
+
+
