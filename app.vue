@@ -6,7 +6,7 @@
 <script setup lang="ts">
 import type { BalanceAndLink, Transaction, Wallet } from './stores/user';
 
-console.log(useUser)
+console.log("userData", await useUser())
 const ratesStore = useMyRatesStore()
 const exchangeStore = useMyExchangeStore()
 const storyStore = useMyStoryStore()

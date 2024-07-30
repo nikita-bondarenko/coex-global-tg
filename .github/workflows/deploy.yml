@@ -46,5 +46,5 @@ jobs:
         echo "$SSH_PRIVATE_KEY" | tr -d '\r' > private_key
         chmod 600 private_key
         rsync -avz --delete -e "ssh -i private_key" --exclude='.git' ./.output/ ${{ secrets.REMOTE_USER }}@${{ secrets.REMOTE_HOST }}:/www/wwwroot/mini-app.bart-group.com/ssr/  
-        ssh -i private_key ${{ secrets.REMOTE_USER }}@${{ secrets.REMOTE_HOST }} 'cd ../www/wwwroot/mini-app.bart-group.com/ssr/server/ && pm2 start index.mjs'
+        ssh -i private_key ${{ secrets.REMOTE_USER }}@${{ secrets.REMOTE_HOST }} 'pm2 restart index'
         rm private_key
