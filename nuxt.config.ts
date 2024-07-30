@@ -1,5 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+
   runtimeConfig: {
     tgBotToken: process.env.TG_BOT_TOKEN || '7224732814:AAEMqHHoHUZrTFQXt1ZtkAmAe7uxZPZzdEA'
   },

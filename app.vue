@@ -5,8 +5,8 @@
 </template>
 <script setup lang="ts">
 import type { BalanceAndLink, Transaction, Wallet } from './stores/user';
-
-console.log("userData",  useState('user'))
+const user = useState('user')
+console.log("userData", user.value)
 const ratesStore = useMyRatesStore()
 const exchangeStore = useMyExchangeStore()
 const storyStore = useMyStoryStore()
