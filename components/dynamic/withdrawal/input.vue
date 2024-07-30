@@ -7,11 +7,11 @@
       <div class="flex flex-col">
         <div class="flex items-center justify-between">
           <div class=" py-[4px]  w-[calc(100%-60px)]">
-            <input :value="Number(value)" @input="inputHandler" class="text-[24px] leading-[1.2] bg-transparent inline-block" type="text">
+            <input v-model="input" class="text-[24px] leading-[1.2] bg-transparent inline-block" type="text">
           </div>
           <div class="relative flex-shrink-0 flex items-center gap-[10px]">
             <span class="flex flex-col w-fit">
-              <TextNormal >{{ currency }}</TextNormal>
+              <TextNormal>{{ currency }}</TextNormal>
               <TextSmall v-if="!!network" class="text-[11px] text-left">{{ network }}</TextSmall>
             </span>
           </div>
@@ -26,19 +26,26 @@
 
 <script lang="ts" setup>
 const props = defineProps<{ network?: string, value: number, currency: string }>()
-const emits = defineEmits<{input: [value: number]}>()
+const emits = defineEmits<{ input: [value: number] }>()
 
-const inputHandler = (e:Event) => {
+const input = ref('0')
+
+watch(input, (value, oldValue) => {
+  let res = value
+  if (Number.isNaN(Number(value))) {
     //@ts-ignore
-
-  const value = Number(e.target?.value)
-  if (!Number.isNaN(value)) { 
-
-    emits('input',  value)
-
+    if (value[value.length - 1] !== '.')
+      res = oldValue
   }
-
+  if (res[0] === '0' && res.length > 1) {
+    res = res.slice(1)
+  }
+  input.value = res
+  if (Number(res) !== props.value) {
+    emits('input', Number(res))
+  }
 }
+)
 </script>
 
 <style></style>

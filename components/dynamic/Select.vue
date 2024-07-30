@@ -13,7 +13,7 @@ export type Option = {
 
 type Props = {
   options: Option[],
-  value?: Option
+  value?: Option | null
 }
 const props = defineProps<Props>()
 const emits = defineEmits<{

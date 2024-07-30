@@ -55,6 +55,7 @@ export const useMyUserStore = defineStore({
       this.balanceAndLink = balanceAndLink,
         this.wallets = wallets
       this.history = history
+      console.log(wallets)
       const referralStore = useMyRefferalStore()
       const { withdrawalAmount } = storeToRefs(referralStore)
       withdrawalAmount.value = useRoundAmout(balanceAndLink.profit_not_paid, 2)

@@ -1,4 +1,5 @@
 import { defineStore } from 'pinia'
+import type { Option } from '~/components/dynamic/Select.vue'
 
 type Network = {
   network: string
@@ -9,7 +10,11 @@ export const useMyRefferalStore = defineStore({
   state: () => ({
     network: null as Network | null,
     withdrawalAmount: null as number | null,
-    networkList: null as Network[] | null
+    networkList: null as Network[] | null,
+    currentWallet: null as Option | null,
+    saveNewWallet: true as boolean,
+    currentCard: null as Option | null,
+
   }),
   actions: {
     async getNetworks() {
