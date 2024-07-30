@@ -20,13 +20,13 @@ jobs:
         node-version: '18'
         cache: 'npm'
 
-    - name: Clean
-      run: |
-        rm -rf node_modules
-        rm -f package-lock.json
+    # - name: Clean
+    #   run: |
+    #     rm -rf node_modules
+    #     rm -f package-lock.json
 
-    - name: Install dependencies
-      run: npm install
+    # - name: Install dependencies
+    #   run: npm install
 
     - name: Build project
       run: npm run build
@@ -45,6 +45,6 @@ jobs:
       run: |
         echo "$SSH_PRIVATE_KEY" | tr -d '\r' > private_key
         chmod 600 private_key
-        rsync -avz --delete -e "ssh -i private_key" --exclude='.git' ./.output/ ${{ secrets.REMOTE_USER }}@${{ secrets.REMOTE_HOST }}:/www/wwwroot/mini-app.bart-group.com/ssr/  
+        rsync -avz --delete -e "ssh -i private_key" --exclude='.git' --exclude='node_modules' ./.output/ ${{ secrets.REMOTE_USER }}@${{ secrets.REMOTE_HOST }}:/www/wwwroot/mini-app.bart-group.com/ssr/  
         ssh -i private_key ${{ secrets.REMOTE_USER }}@${{ secrets.REMOTE_HOST }} '/www/server/nodejs/v20.11.1/bin/pm2 restart index'
         rm private_key
