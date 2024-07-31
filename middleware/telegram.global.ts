@@ -6,7 +6,7 @@ import { navigateTo } from '#imports'
 
 export default defineNuxtRouteMiddleware((to, from) => {
   //@ts-ignore
-  useState('user-id').value = JSON.parse(JSON.parse(JSON.stringify(to.hash.split('&')?.find(item => item.substring(0,5) === 'user=')?.slice(5) || '')))?.id
+  useState('user-id').value = JSON.stringify(to.hash.split('&')?.find(item => item.substring(0,5) === 'user=')?.slice(5) || '')
   // const runtimeConfig = useRuntimeConfig()
   // const tgBotToken = runtimeConfig.tgBotToken as string
 
