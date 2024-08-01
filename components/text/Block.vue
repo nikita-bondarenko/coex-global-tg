@@ -1,7 +1,7 @@
 <template>
-  <h2 class="px-[16px] py-[5px] ">
+  <p class="px-[16px] py-[5px] ">
     <slot></slot>
-  </h2>
+  </p>
 </template>
 
 <script lang="ts" setup>

@@ -1,4 +1,4 @@
-import { useMyRefferalStore } from './refferal';
+import { useMyReferralStore } from './referral';
 import { defineStore } from 'pinia'
 
 export type BalanceAndLink = {
@@ -11,6 +11,7 @@ export type Transaction = {
   created_at: string
   price: string
   title: string
+  username:string
 }
 
 export type Wallet = {
@@ -56,7 +57,7 @@ export const useMyUserStore = defineStore({
         this.wallets = wallets
       this.history = history
       console.log(wallets)
-      const referralStore = useMyRefferalStore()
+      const referralStore = useMyReferralStore()
       const { withdrawalAmount } = storeToRefs(referralStore)
       withdrawalAmount.value = useRoundAmout(balanceAndLink.profit_not_paid, 2)
     }

@@ -17,7 +17,7 @@
       </TextBlock>
     <BlockStoryOrderInfo v-else v-for="(order, index) in filteredStory" :key="index" v-bind="order"></BlockStoryOrderInfo>
   </BlockBody>
-  <ModalStoryEmpty  :is-open="isStoryEmty"></ModalStoryEmpty>
+  <ModalInfo  title="Вы ещё не провели ни одного обмена" subtitle="Хотите начать обмен?" @cancel="cancelHandler" @confirm="confirmHandler" cancel-url="/" ok-url="/order" :is-open="isStoryEmty"></ModalInfo>
 </PageBox>  
 </template>
 <script lang="ts" setup>
@@ -66,6 +66,13 @@ if (currentStoryTime.value) {
 }
 filteredStory = filteredStory.sort((a,b) => a.created_at >b.created_at ? -1 : 1 )
 const isFilteredStoryEmpty = !filteredStory || filteredStory.length === 0
+
+const cancelHandler = () => {
+  navigateTo('/')
+}
+const confirmHandler = () => {
+  navigateTo('/order')
+}
 </script>
 
 <style></style>

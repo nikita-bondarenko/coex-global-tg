@@ -28,7 +28,8 @@
         </div>
       </div>
       <div>
-        <ButtonMain :to="'/referral-program/withdrawal'" :class="{ 'disabled': balance < 100 }">Вывод средств</ButtonMain>
+        <ButtonMain :to="'/referral-program/withdrawal'" :class="{ 'disabled': balance < 100 }">Вывод средств
+        </ButtonMain>
         <TextBlock class="pl-0">
           <TextLight>Минимальная сумма вывода 100 USDT.</TextLight>
         </TextBlock>
@@ -37,7 +38,7 @@
         <TextBlock class="uppercase">
           <TextLight>Операции</TextLight>
         </TextBlock>
-        <ButtonNav :to="''" :is-first-item="true" :is-last-item="true">
+        <ButtonNav :to="'/referral-program/story'" :is-first-item="true" :is-last-item="true">
           История выплат и зачислений
         </ButtonNav>
         <TextBlock>
@@ -45,10 +46,16 @@
             нажмите “Заказать выписку”.</TextLight>
         </TextBlock>
       </div>
-      <ButtonMain class="flex items-center justify-center gap-[20px]">
+      <div class="relative">
+        <ButtonMain @click="copyLink" class="flex items-center justify-center gap-[20px]">
           Моя реферальная ссылка
           <SvgCopy></SvgCopy>
-      </ButtonMain>
+        </ButtonMain>
+        <BlockCommon :class="{ 'opacity-100': isLinkTooltipOpen }"
+          class="absolute bottom-[50%] left-[50%] translate-x-[-50%] translate-y-[50%] transition-opacity opacity-0 pointer-events-none px-[12px] py-[6px]">
+          <TextLight>Текст скопирован</TextLight>
+        </BlockCommon>
+      </div>
     </BlockBody>
   </PageBox>
 </template>
@@ -64,7 +71,16 @@ const { balanceAndLink, wallets, history } = storeToRefs(userStore)
 
 const balance = computed(() => useRoundAmout(balanceAndLink.value?.profit_not_paid || 0, 3))
 const balanceAllTime = computed(() => useRoundAmout(balanceAndLink.value?.profit_all_time || 0, 3))
-
+const isLinkTooltipOpen = ref(false)
+const tooltipTimeoutId = ref<any>('')
+const copyLink = () => {
+  if (balanceAndLink.value?.ref_link)
+    navigator.clipboard.writeText(balanceAndLink.value?.ref_link).then(e => {
+      clearTimeout(tooltipTimeoutId.value)
+      isLinkTooltipOpen.value = true
+      tooltipTimeoutId.value = setTimeout(() => { isLinkTooltipOpen.value = false }, 2000)
+    })
+}
 </script>
 
 <style></style>

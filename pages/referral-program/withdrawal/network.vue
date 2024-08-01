@@ -7,7 +7,7 @@
 <script lang="ts" setup>
 import type { Option } from '~/components/dynamic/Select.vue';
 
-const store = useMyRefferalStore()
+const store = useMyReferralStore()
 const { networkList, network } = storeToRefs(store)
 const networkOptions: Option[] = networkList.value?.map(item => ({ name: item.network })) || []
 const onSelect = (name: string) => {

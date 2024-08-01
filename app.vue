@@ -4,13 +4,11 @@
   </NuxtLayout>
 </template>
 <script setup lang="ts">
-import type { BalanceAndLink, Transaction, Wallet } from './stores/user';
-
 const ratesStore = useMyRatesStore()
 const exchangeStore = useMyExchangeStore()
 const storyStore = useMyStoryStore()
 const userStore = useMyUserStore()
-const referralStore = useMyRefferalStore()
+const referralStore = useMyReferralStore()
 const getExcahngeData = async () => {
   const rates = await useRates()
   ratesStore.initCountryCityState(rates)

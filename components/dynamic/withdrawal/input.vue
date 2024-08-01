@@ -30,6 +30,12 @@ const emits = defineEmits<{ input: [value: number] }>()
 
 const input = ref('0')
 
+watch(() => props.value, (value) => {
+  if (value !== Number(input.value)) {
+    input.value = String(value).replace(',','.')
+    }
+}, {immediate:true})
+
 watch(input, (value, oldValue) => {
   let res = value
   if (Number.isNaN(Number(value))) {

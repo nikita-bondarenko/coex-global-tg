@@ -22,17 +22,14 @@
 </template>
 
 <script lang="ts" setup>
-const referralStore = useMyRefferalStore()
-const { currentWallet, saveNewWallet } = storeToRefs(referralStore)
+const referralStore = useMyReferralStore()
+const { currentWallet, saveNewWallet, withdrawalMethodForWallet } = storeToRefs(referralStore)
 const userStore = useMyUserStore()
 const { wallets } = storeToRefs(userStore)
-const isWalletsListEmpty = computed(() => wallets.value?.filter(wallet => wallets.value || wallet.withdrawal_method === withdrawalMethodForCrypto)?.length === 0)
-const withdrawalMethodForCrypto = "Крипта"
-const walletOptions = computed(() => wallets.value?.filter(wallet => wallet.withdrawal_method === withdrawalMethodForCrypto).map(wallet => ({ name: wallet.wallet })) || [])
+const isWalletsListEmpty = computed(() => wallets.value?.filter(wallet => wallets.value || wallet.withdrawal_method === withdrawalMethodForWallet.value)?.length === 0)
+const walletOptions = computed(() => wallets.value?.filter(wallet => wallet.withdrawal_method === withdrawalMethodForWallet.value).map(wallet => ({ name: wallet.wallet })) || [])
 const onWalletSelect = (name: string) => {
-  const currentOption = walletOptions.value.find(option => option.name === name)
-  if (currentOption)
-    currentWallet.value = currentOption
+    currentWallet.value = {name}
 }
 const router = useRouter()
 const newWallet = ref('')
