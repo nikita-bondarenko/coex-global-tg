@@ -19,7 +19,7 @@
       :subtitle="'Файл с выпиской вы сможете найти в чате с оператором '">
       <template #info>
         <TextNormal class="text-center">
-          Заявка № 12345 от {{ dayjs(new Date).format('DD.MM.YY') }}
+          Заявка от {{ dayjs(new Date).format('DD.MM.YY') }}
         </TextNormal>
       </template>
       <template #buttons>
