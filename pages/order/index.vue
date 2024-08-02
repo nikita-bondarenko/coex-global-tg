@@ -1,33 +1,37 @@
 <template>
-  <PageBox>  
-  <BlockBody>
-    <div>
-      <TextBlock>
-        <TextLight>РЕГИОН</TextLight>
-      </TextBlock>
-      <ButtonNav :is-first-item="true" :is-last-item="!selectedCountry" :to="'/order/country'">{{ selectedCountry?.name || 'Выберите страну' }}
-      </ButtonNav>
-      <ButtonNav v-if="selectedCountry" :is-first-item="false" :is-last-item="true" :to="'/order/city'">{{ selectedCity?.name || 'Выберите город' }}
-      </ButtonNav>
-    </div>
-    <DynamicCalculator :class="{'disabled': !selectedCity}" @change-currencies="changeCurrencies">
-      <template #givenCurrencyInput>
-        <DynamicCalculatorInput :link="'/order/currency/given'" @set-value="setGivenCurrencyAmount"
-          @set-is-input-focused="setIsGivenCurrencyInputFocused" :label="'вы отдаёте'"
-          :currency-comment="givenCurrencyComment || ''" :currency-icon="givenCurrencyIcon || ''"
-          :currency-name="givenCurrencyName || ''" :value="givenCurrencyAmount"></DynamicCalculatorInput>
-      </template>
-      <template #gotCurrencyInput>
-        <DynamicCalculatorInput :link="'/order/currency/got'" @set-value="setGotCurrencyAmount"
-          @set-is-input-focused="setIsGotCurrencyInputFocused" :label="'вы получаете'"
-          :currency-comment="gotCurrencyComment || ''" :currency-icon="gotCurrencyIcon || ''"
-          :currency-name="gotCurrencyName || ''" :value="gotCurrencyAmount">
-        </DynamicCalculatorInput>
-      </template>
-    </DynamicCalculator>
-    <ButtonMain :class="{'disabled': !selectedCity}" to="/order/confirm">Далее</ButtonMain>
-  </BlockBody>
-  </PageBox>  
+  <PageBox>
+    <BlockBody>
+      <div>
+        <TextBlock>
+          <TextLight>РЕГИОН</TextLight>
+        </TextBlock>
+        <ButtonNav :is-first-item="true" :is-last-item="!selectedCountry" :to="'/order/country'">{{
+          selectedCountry?.name || 'Выберите страну' }}
+        </ButtonNav>
+        <ButtonNav v-if="selectedCountry" :is-first-item="false" :is-last-item="true" :to="'/order/city'">{{
+          selectedCity?.name || 'Выберите город' }}
+        </ButtonNav>
+      </div>
+      <DynamicCalculator :class="{ 'disabled': !selectedCity }" @change-currencies="changeCurrencies">
+        <template #givenCurrencyInput>
+          <DynamicCalculatorInput :link="'/order/currency/given'" @set-value="setGivenCurrencyAmount"
+            @set-is-input-focused="setIsGivenCurrencyInputFocused" :label="'вы отдаёте'"
+            :currency-comment="givenCurrencyComment || ''" :currency-icon="givenCurrencyIcon || ''"
+            :currency-name="givenCurrencyName || ''" :value="givenCurrencyAmount"></DynamicCalculatorInput>
+        </template>
+        <template #gotCurrencyInput>
+          <DynamicCalculatorInput :link="'/order/currency/got'" @set-value="setGotCurrencyAmount"
+            @set-is-input-focused="setIsGotCurrencyInputFocused" :label="'вы получаете'"
+            :currency-comment="gotCurrencyComment || ''" :currency-icon="gotCurrencyIcon || ''"
+            :currency-name="gotCurrencyName || ''" :value="gotCurrencyAmount">
+          </DynamicCalculatorInput>
+        </template>
+      </DynamicCalculator>
+      <ButtonMain :class="{ 'disabled': !selectedCity }" to="/order/confirm">Далее</ButtonMain>
+      <TextInfo class="max-w-[320px]">При закрытии приложения выставленные условия по&nbsp;сделке не сохраняются
+      </TextInfo>
+    </BlockBody>
+  </PageBox>
 </template>
 
 <script lang="ts" setup>
@@ -86,7 +90,7 @@ const setGotCurrencyAmount = (value: number) => {
 
 watch(givenCurrencyAmount, (value) => {
   if (!isGotCurrencyInputFocused.value && givenCurrency.value?.ask && gotCurrency.value?.bid) {
-    const newGotCurrencyAmount = useRoundAmout(value * gotCurrency.value?.bid / givenCurrency.value?.ask,3)
+    const newGotCurrencyAmount = useRoundAmout(value * gotCurrency.value?.bid / givenCurrency.value?.ask, 3)
     gotCurrencyAmount.value = newGotCurrencyAmount
 
   }
@@ -118,11 +122,11 @@ watch(() => givenCurrency.value, (value) => {
   if (gotCurrency.value?.crypto === value?.crypto)
     gotCurrency.value = firstGotCurrency.value || null
 
-    if (!isGotCurrencyInputFocused.value && givenCurrency.value?.ask && gotCurrency.value?.bid) {
+  if (!isGotCurrencyInputFocused.value && givenCurrency.value?.ask && gotCurrency.value?.bid) {
     const newGotCurrencyAmount = useRoundAmout(givenCurrencyAmount.value * gotCurrency.value?.bid / givenCurrency.value?.ask, 3)
     gotCurrencyAmount.value = newGotCurrencyAmount
   }
-}, {deep: true, immediate: true})
+}, { deep: true, immediate: true })
 
 
 </script>

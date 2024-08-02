@@ -23,12 +23,14 @@
           </DynamicCalculatorInput>
         </template>
       </DynamicCalculator>
-      <TextBlock>
-        <TextLight class="uppercase pr-[70px] text-white tracking-[0.07px]">Пожалуйста, проверьте введённую
-          вами информацию</TextLight>
-      </TextBlock>
       <ButtonMain @click="sendOrder" class="pointer-events-auto" to="/order/accepted">Оставить заявку</ButtonMain>
-
+      <div>
+        <TextInfo class="max-w-[200px] mb-[10px]">Пожалуйста, проверьте введённую вами информацию
+        </TextInfo>
+        <TextInfo class="max-w-[320px]">При закрытии приложения выставленные условия по&nbsp;сделке не
+          сохраняются
+        </TextInfo>
+      </div>
     </BlockBody>
   </PageBox>
 </template>

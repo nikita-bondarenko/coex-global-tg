@@ -2,8 +2,7 @@
   <PageBox>
     <BlockBody>
       <div>
-
-        <ButtonMain @click="onClick" class="flex items-center justify-center gap-[20px]">Заказать
+        <ButtonMain @click="isDateModalOpen = true" class="flex items-center justify-center gap-[20px]">Заказать
           выписку
         </ButtonMain>
         <TextBlock class="px-0">
@@ -14,84 +13,70 @@
       <BlockReferralStoryItem v-for="transaction in history" :transaction="transaction" :key="transaction.created_at">
       </BlockReferralStoryItem>
     </BlockBody>
-    <ModalLayout :is-open="isDateModalOpen">
-      <VueDatePicker @update-month-year="onMonthYearUpdate" @closed="isDateModalOpen = false" :dark="true" ref="datepicker" v-model="date"
-        @range-start="onRangeStart" @range-end="onRangeEnd" :enable-time-picker="false" range
-        :max-date="new Date(new Date().setDate(new Date().getDate() + 1))"
-        :action-row="{ showNow: false, showPreview: false }" :format-locale="ru" month-name-format="long"
-        select-text="Запросить" cancel-text="Отмена">
-      </VueDatePicker>
-    </ModalLayout>
+    <DynamicDatePicker @submit="onDatepickerSubmit" @close="isDateModalOpen = false" :is-open="isDateModalOpen" :is-loading="isRequestLoading"></DynamicDatePicker>
+    <ModalResult :is-open="isRequestSuccessModalOpen" :icon="'✅'"
+      :title="`Заказ на выписку от ${dayjs(date[0]).format('DD.MM.YY')} до ${dayjs(date[1]).format('DD.MM.YY')} выполнен`"
+      :subtitle="'Файл с выпиской вы сможете найти в чате с оператором '">
+      <template #info>
+        <TextNormal class="text-center">
+          Заявка № 12345 от {{ dayjs(new Date).format('DD.MM.YY') }}
+        </TextNormal>
+      </template>
+      <template #buttons>
+        <ButtonSecondary :to="'/referral-program'">Вернуться в Личный Кабинет</ButtonSecondary>
+      </template>
+    </ModalResult>
+    <ModalResult :is-open="isRequestFailed && isRequestStatus404" :icon="'❌'"
+      :title="`Заказ на выписку от ${dayjs(date[0]).format('DD.MM.YY')} до ${dayjs(date[1]).format('DD.MM.YY')} не выполнен`"
+      :subtitle="'В этот период мы не нашли у вас ни одной транзакции'">
+      <template #info>
+        <TextNormal class="text-center">
+          Пожалуйста, повторите операцию, выбрав другой промежуток времени
+        </TextNormal>
+      </template>
+      <template #buttons>
+        <ButtonSecondary @click="isRequestFailed = false">Хорошо</ButtonSecondary>
+      </template>
+    </ModalResult>
+    <ModalRequestError :is-open="isRequestFailed && !isRequestStatus404" @close="isRequestFailed = false">
+    </ModalRequestError>
   </PageBox>
 </template>
 <script lang="ts" setup>
-import VueDatePicker from '@vuepic/vue-datepicker';
-import '@vuepic/vue-datepicker/dist/main.css'
 import dayjs from 'dayjs';
-import { ru } from 'date-fns/locale';
-import type { DatePickerInstance } from "@vuepic/vue-datepicker"
-
 const userStore = useMyUserStore()
-const { history } = storeToRefs(userStore)
-const datepicker = ref<DatePickerInstance>()
-const orderTransactionList = () => {
-}
-const date = ref<[Date, Date]>([new Date(new Date().setDate(new Date().getDate() - 7)), new Date()]);
-const isStartDateLastUpdated = ref(false)
-const onRangeStart = (d: Date) => {
-  if (!isStartDateLastUpdated.value) {
-    //@ts-ignore
-    date.value = [d, d]
-    setTimeout(() => {
-      isStartDateLastUpdated.value = true
-    }, 200)
-    console.log('start', date.value)
-
-  }
-}
-const onRangeEnd = (d: Date) => {
-  if (isStartDateLastUpdated.value) {
-    const utcStartDate = dayjs(date.value[0]).valueOf()
-    const utcCurrentDate = dayjs(d).valueOf()
-    if (utcCurrentDate < utcStartDate) {
-      date.value[1] = date.value[0]
-      date.value[0] = d
-    }
-    else {
-      date.value[1] = d
-    }
-    setTimeout(() => {
-        isStartDateLastUpdated.value = false
-      }, 200)
-    console.log('end', date.value)
-  }
-
-}
-
-const disableOffsetCells = () => {
-  const cells = document.querySelectorAll('.dp__calendar_item')
-  console.log(cells)
-
-  Array.from(cells).forEach(cell => {
-    if (cell.firstElementChild?.classList.value.includes('dp__cell_offset') || cell.firstElementChild?.classList.value.includes('dp__cell_disabled'))
-    cell.classList.add('pointer-events-none')
-  })
-
-}
+const { history, userId } = storeToRefs(userStore)
 const isDateModalOpen = ref(false)
-const onClick = () => {
-
-  if (datepicker) {
-    datepicker.value?.openMenu()
-    isDateModalOpen.value = true
+const isRequestLoading = ref(false)
+const isRequestSuccessModalOpen = ref(false)
+const isRequestFailed = ref(false)
+const isRequestStatus404 = ref(false)
+const date = ref<[Date,Date]>([new Date(),new Date()])
+const onDatepickerSubmit = async (dateFromPicker: [Date, Date]) => {
+  date.value = dateFromPicker
+  console.log(dateFromPicker)
+  try {
+    const body = {
+      user_id: userId.value,
+      date_from: dayjs(dateFromPicker[0]).format('YYYY-MM-DD'),
+      date_to: dayjs(dateFromPicker[1]).format('YYYY-MM-DD'),
+    }
+    isRequestLoading.value = true
+    const result = await $fetch(BASE_URL + 'user-balance/range/', {
+      method: "POST",
+      body
+    })
+    isRequestSuccessModalOpen.value = true
+  } catch (e: any) {
+    isRequestFailed.value = true
+    if (e.status === 404) isRequestStatus404.value = true
+    else isRequestStatus404.value = false
+  } finally {
+    isRequestLoading.value = false
   }
-  setTimeout(disableOffsetCells, 300)
 }
 
-const onMonthYearUpdate = () => {
-  setTimeout(disableOffsetCells, 300)
 
-}
 </script>
 
 <style>

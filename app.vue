@@ -14,7 +14,6 @@ const getExcahngeData = async () => {
   ratesStore.initCountryCityState(rates)
   exchangeStore.initCountryCityState(rates)
   storyStore.initCountryCityState(rates)
-
 }
 onMounted(() => {
   //@ts-ignore

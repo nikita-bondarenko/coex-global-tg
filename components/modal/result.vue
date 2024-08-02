@@ -5,7 +5,7 @@
       <BlockCommon class="px-[28px] py-[40px]">
         <BlockAcceptedDevided>
           <span v-if="icon" class="block text-[22px] leading-[28px] mb-[5px]">{{ icon }}</span>
-          <h1 class="text-[22px] leading-[28px] font-semibold text-center max-w-[200px] mb-[10px]">{{ title }}</h1>
+          <h1 class="text-[22px] leading-[28px] font-semibold text-center max-w-[220px] mb-[10px]">{{ title }}</h1>
           <TextAcceptedNormal class="max-w-[270px]">{{ subtitle }}</TextAcceptedNormal>
         </BlockAcceptedDevided>
         <BlockAcceptedDevided>

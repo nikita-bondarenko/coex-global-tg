@@ -1,5 +1,5 @@
 <template>
-  <NuxtLink v-if="to" class="rounded-[12px] flex items-center justify-center bg-gray w-full min-h-[50px] ">
+  <NuxtLink v-if="to" :to="to" class="rounded-[12px] flex items-center justify-center bg-gray w-full min-h-[50px] ">
     <TextNormal><slot></slot></TextNormal>
   </NuxtLink>
   <button v-else class="rounded-[12px] flex items-center justify-center bg-gray w-full min-h-[50px] ">

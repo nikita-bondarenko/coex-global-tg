@@ -26,11 +26,10 @@
         <div>
           <DynamicWithdrawalInput currency="USDT" :value="withdrawalAmount || 0"
             @input="value => withdrawalAmount = value"></DynamicWithdrawalInput>
-          <!-- <DynamicWithdrawalOutput currency="RUB" :value="24546.32432423 || 0"></DynamicWithdrawalOutput> -->
         </div>
         <div>
           <ButtonMain @click="onSubmit()"
-            :class="{ 'disabled': !currentCard?.name || !currentCard?.name.trim() || Number.isNaN(withdrawalAmount) || Number(withdrawalAmount) < 100 }">
+            :class="{ 'disabled': !currentCard?.name || !currentCard?.name.trim() || withdrawalAmount < 100 || withdrawalAmount > (useRoundAmout(balanceAndLink?.profit_not_paid,3) || 0)  }">
             Подтвердить операцию</ButtonMain>
         </div>
 
@@ -60,7 +59,7 @@
           @input="value => withdrawalAmount = value"></DynamicWithdrawalInput>
         <div>
           <ButtonMain @click="onSubmit()"
-            :class="{ 'disabled': !currentWallet?.name || !currentWallet?.name.trim() || !network?.network || Number.isNaN(withdrawalAmount) || withdrawalAmount < 100 || withdrawalAmount > (balanceAndLink?.profit_not_paid || 0) }">
+            :class="{ 'disabled': !currentWallet?.name || !currentWallet?.name.trim() || !network?.network  || withdrawalAmount < 100 || withdrawalAmount > (useRoundAmout(balanceAndLink?.profit_not_paid,3) || 0) }">
             Подтвердить операцию</ButtonMain>
         </div>
 
@@ -79,25 +78,14 @@
       :subtitle="'средства поступят на указанную карту после проверки оператором информации.'">
       <template #info>
         <TextNormal class="text-center">
-          Заявка № 12345 от {{ dateParse(Date.now()) }}
+          Заявка № {{requestId}} от {{ dateParse(Date.now()) }}
         </TextNormal>
       </template>
       <template #buttons>
         <ButtonSecondary @click="nullifyData" to="/referral-program">Вернуться в Личный Кабинет</ButtonSecondary>
       </template>
     </ModalResult>
-    <ModalResult :is-open="isRequestError" :icon="'❌'"
-      :title="`Произошла ошибка при отправке запроса`"
-      :subtitle="'Если ошибка повторяется, напишите об этом в чат бота'">
-      <template #info>
-        <TextNormal class="text-center">
-          Пожалуйста, повторите операцию
-        </TextNormal>
-      </template>
-      <template #buttons>
-        <ButtonSecondary @click="isRequestError = false">Хорошо</ButtonSecondary>
-      </template>
-    </ModalResult>
+    <ModalRequestError :is-open="isRequestError" @close="isRequestError = false"></ModalRequestError>
   </PageBox>
 </template>
 
@@ -148,6 +136,8 @@ type RequestBody = {
   wallet: string | null
   wallet_save_status: boolean
 }
+
+const requestId = ref(0)
 const confirmHandler = async () => {
   let body: RequestBody;
   if (isWithdrawalThroughBank.value) {
@@ -171,11 +161,11 @@ const confirmHandler = async () => {
   }
   isRequestSending.value = true
   try {
-    const result = await $fetch(BASE_URL + 'withdrawal/create/', {
+    const result: {withdrawal_id: number} = await $fetch(BASE_URL + 'withdrawal/create/', {
       method: "post",
       body
     })
-    console.log(result)
+    requestId.value = result.withdrawal_id
     isResultModalOpen.value = true
   } catch (e) {
     console.error(e)
