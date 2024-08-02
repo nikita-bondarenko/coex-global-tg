@@ -20,6 +20,16 @@ const emit = defineEmits<{ close: [], submit: [date: [Date, Date]] }>()
 const datepicker = ref<DatePickerInstance>()
 const date = ref<[Date, Date]>([new Date(new Date().setDate(new Date().getDate() - 7)), new Date()]);
 const isStartDateLastUpdated = ref(false)
+const isMobile = ref(true)
+onMounted(() => {
+  const platform = window.Telegram?.WebApp?.platform;
+if (platform !== 'mobile') {
+  isMobile.value = false
+  console.log("Приложение открыто на компьютере");
+} else {
+  console.log("Приложение открыто на мобильном устройстве");
+}
+})
 const onRangeStart = (d: Date) => {
   if (!isStartDateLastUpdated.value) {
     //@ts-ignore
