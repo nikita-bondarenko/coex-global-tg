@@ -31,6 +31,7 @@ if (platform !== 'mobile') {
 }
 })
 const onRangeStart = (d: Date) => {
+  if (!isMobile.value) return
   if (!isStartDateLastUpdated.value) {
     //@ts-ignore
     date.value = [d, d]
@@ -40,6 +41,7 @@ const onRangeStart = (d: Date) => {
   }
 }
 const onRangeEnd = (d: Date) => {
+  if (!isMobile.value) return
   if (isStartDateLastUpdated.value) {
     const utcStartDate = dayjs(date.value[0]).valueOf()
     const utcCurrentDate = dayjs(d).valueOf()
