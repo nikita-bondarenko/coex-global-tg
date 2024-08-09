@@ -12,7 +12,7 @@
           <TextNormal class="text-left">{{ currencyName }}</TextNormal>
           <TextSmall class="text-[11px] text-left">{{ currencyComment }}</TextSmall>
         </span>
-        <SvgArrow class="absolute top-[50%] translate-y-[-50%] right-[0px]"></SvgArrow>
+        <SvgArrow class=" absolute top-[50%] translate-y-[-50%] right-[0px]"></SvgArrow>
       </NuxtLink>
     </div>
   </div>
@@ -60,11 +60,7 @@ watch(() =>props.value, (value) => {
 )
 
 const onInput = (e: Event) => {
-  //@ts-ignore
-console.log(e.target?.value)
-  //@ts-ignore
 
-// e.target?.value = 0
 }
 
 </script>

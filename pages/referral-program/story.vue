@@ -54,7 +54,6 @@ const isRequestStatus404 = ref(false)
 const date = ref<[Date,Date]>([new Date(),new Date()])
 const onDatepickerSubmit = async (dateFromPicker: [Date, Date]) => {
   date.value = dateFromPicker
-  console.log(dateFromPicker)
   try {
     const body = {
       user_id: userId.value,

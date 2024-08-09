@@ -1,6 +1,6 @@
 <template>
-  <div class="flex flex-col mt-[-20px]">
-    <button @click="emits('changeCurrencies')" class=" gap-[10px] rounded-[5px] flex items-center  justify-end my-[5px]  h-[30px]">
+  <div class="flex flex-col " :class="{'mt-[-20px]': !isChangeDisabled}">
+    <button v-if="!isChangeDisabled" @click="emits('changeCurrencies')" class=" button-change gap-[10px] rounded-[5px] flex items-center  justify-end my-[5px]  h-[30px]">
       <TextLight class="uppercase">Сменить</TextLight><SvgChangeBetween></SvgChangeBetween>
     </button>
   
@@ -16,7 +16,7 @@
 
 <script lang="ts" setup>
 const emits = defineEmits<{changeCurrencies: []}>()
-
+defineProps<{isChangeDisabled?: boolean}>()
 </script>
 
 <style></style>

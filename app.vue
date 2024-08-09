@@ -22,8 +22,8 @@ onMounted(() => {
   //@ts-ignore
   const userId = process.env.NODE_ENV === 'production' ? window?.Telegram?.WebApp?.initDataUnsafe?.user?.id : 464552386 
   userStore.setUserId(userId)
-  setInterval(getExcahngeData, 60000)
   userStore.fetchData(userId)
+  setInterval(getExcahngeData, 60000)
   referralStore.getNetworks()
 })
 

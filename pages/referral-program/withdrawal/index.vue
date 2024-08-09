@@ -74,8 +74,8 @@
       subtitle="ошибочно проведенную операцию аннулировать невозможно" @confirm="confirmHandler" @cancel="cancelHandler"
       :is-open="isConfirmModalOpen" :confirm-button-text="'Подтверждаю'"></ModalInfo>
     <ModalResult :is-open="isResultModalOpen" :icon="'✅'"
-      :title="`Заявка на сумму ${withdrawalAmount.toLocaleString().replace(',','.')} RUB отправлена!`"
-      :subtitle="'средства поступят на указанную карту после проверки оператором информации.'">
+      :title="`Заявка на сумму ${withdrawalAmount.toLocaleString().replace(',','.')} USDT отправлена!`"
+      :subtitle="isWithdrawalThroughBank ? 'средства поступят на указанную карту после проверки оператором информации.' : 'средства поступят на указанный кошелек после проверки оператором информации.'">
       <template #info>
         <TextNormal class="text-center">
           Заявка № {{requestId}} от {{ dateParse(Date.now()) }}

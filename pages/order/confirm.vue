@@ -10,7 +10,7 @@
         <ButtonNav :is-first-item="false" :is-last-item="true" :to="'/'">{{ selectedCity?.name }}
         </ButtonNav>
       </div>
-      <DynamicCalculator @change-currencies="">
+      <DynamicCalculator :is-change-disabled="true" @change-currencies="">
         <template #givenCurrencyInput>
           <DynamicCalculatorInput :link="'/'" @set-value="" @set-is-input-focused="" :label="'вы отдаёте'"
             :currency-comment="givenCurrencyComment || ''" :currency-icon="givenCurrencyIcon || ''"
@@ -66,9 +66,12 @@ const sendOrder = async () => {
       "rate_receive": gotCurrency?.value?.bid,
     }
   })
-  console.log(res)
 }
 
 </script>
 
-<style></style>
+<style scoped>
+:deep(.arrow-right) {
+  display: none;
+}
+</style>

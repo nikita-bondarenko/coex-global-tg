@@ -1,155 +1,283 @@
 <template>
   <ModalLayout :is-loading="isLoading" :is-open="isOpen">
-    <VueDatePicker @open="onDatepickerSubmit" @update-month-year="onMonthYearUpdate" @closed="emit('close')"
-      :dark="true" ref="datepicker" v-model="date" @range-start="onRangeStart" @range-end="onRangeEnd"
-      :enable-time-picker="false" range :max-date="new Date()" :action-row="{ showNow: false, showPreview: false }"
-      :format-locale="ru" month-name-format="long" select-text="Запросить" cancel-text="Отмена">
+    <VueDatePicker
+      @open="onDatepickerSubmit"
+      @update-month-year="onMonthYearUpdate"
+      @closed="emit('close')"
+      :dark="true"
+      ref="datepicker"
+      v-model="date"
+      @range-start="onRangeStart"
+      @range-end="onRangeEnd"
+      :enable-time-picker="false"
+      range
+      :max-date="new Date()"
+      :action-row="{ showNow: false, showPreview: false }"
+      :format-locale="ru"
+      month-name-format="long"
+      select-text="Запросить"
+      cancel-text="Отмена"
+    >
     </VueDatePicker>
   </ModalLayout>
 </template>
 
 <script lang="ts" setup>
-import type { DatePickerInstance } from "@vuepic/vue-datepicker"
-import VueDatePicker from '@vuepic/vue-datepicker';
-import '@vuepic/vue-datepicker/dist/main.css'
-import dayjs from 'dayjs';
-import { ru } from 'date-fns/locale';
+import type { DatePickerInstance } from "@vuepic/vue-datepicker";
+import VueDatePicker from "@vuepic/vue-datepicker";
+import "@vuepic/vue-datepicker/dist/main.css";
+import dayjs from "dayjs";
+import { ru } from "date-fns/locale";
 
-const props = defineProps<{ isOpen: boolean, isLoading: boolean }>()
-const emit = defineEmits<{ close: [], submit: [date: [Date, Date]] }>()
-const datepicker = ref<DatePickerInstance>()
-const date = ref<[Date, Date]>([new Date(new Date().setDate(new Date().getDate() - 7)), new Date()]);
-const isStartDateLastUpdated = ref(false)
-
-watch(isStartDateLastUpdated, value => console.log(value))
+const props = defineProps<{ isOpen: boolean; isLoading: boolean }>();
+const emit = defineEmits<{ close: []; submit: [date: [Date, Date]] }>();
+const datepicker = ref<DatePickerInstance>();
+const date = ref<[Date, Date]>([
+  new Date(new Date().setDate(new Date().getDate() - 7)),
+  new Date(),
+]);
+const dateFromTabs = ref<[Date, Date]>([new Date(), new Date()]);
+const isStartDateLastUpdated = ref(false);
+const finalDate = computed(() => {
+  if (date.value[0] || date.value[1]) {
+    return date.value;
+  } else {
+    return dateFromTabs.value;
+  }
+})
+const getDateRangePreview  = (range: [Date, Date | undefined]) => {
+  const [start, end] = range;
+  return dayjs(start).format('DD.MM.YYYY') +' - '+ (end ? dayjs(end).format('DD.MM.YYYY') : '..?');
+}
+watch(finalDate, (value) => {
+  const preview = document.querySelector('.dp__preview')
+  if (preview) {
+    preview.textContent = getDateRangePreview(value);
+  }
+}, { deep: true});
 
 const onRangeStart = (d: Date) => {
-
   if (!isStartDateLastUpdated.value) {
     //@ts-ignore
-    date.value = [d, undefined]
+    date.value = [d, undefined];
     setTimeout(() => {
-      isStartDateLastUpdated.value = true
-    }, 200)
-    console.log('start2', [d, d])
-
+      isStartDateLastUpdated.value = true;
+    }, 200);
   }
-}
+};
 const onRangeEnd = (d: Date) => {
   if (isStartDateLastUpdated.value) {
-    const utcStartDate = dayjs(date.value[0]).valueOf()
-    const utcCurrentDate = dayjs(d).valueOf()
+    const utcStartDate = dayjs(date.value[0]).valueOf();
+    const utcCurrentDate = dayjs(d).valueOf();
     if (utcCurrentDate < utcStartDate) {
-      date.value[1] = date.value[0]
-      date.value[0] = d
-    }
-    else {
-      date.value[1] = d
+      date.value[1] = date.value[0];
+      date.value[0] = d;
+    } else {
+      date.value[1] = d;
     }
     setTimeout(() => {
-      isStartDateLastUpdated.value = false
-    }, 200)
+      isStartDateLastUpdated.value = false;
+    }, 200);
   }
-}
+};
 const disableOffsetCells = () => {
-  const cells = document.querySelectorAll('.dp__calendar_item')
-  Array.from(cells).forEach(cell => {
-    if (cell.firstElementChild?.classList.value.includes('dp__cell_offset') || cell.firstElementChild?.classList.value.includes('dp__cell_disabled'))
-      cell.classList.add('pointer-events-none')
-  })
-}
+  const cells = document.querySelectorAll(".dp__calendar_item");
+  Array.from(cells).forEach((cell) => {
+    if (
+      cell.firstElementChild?.classList.value.includes("dp__cell_offset") ||
+      cell.firstElementChild?.classList.value.includes("dp__cell_disabled")
+    )
+      cell.classList.add("pointer-events-none");
+  });
+};
 const onMonthYearUpdate = () => {
-  setTimeout(disableOffsetCells, 300)
-}
+  setTimeout(disableOffsetCells, 300);
+};
 
 const onDatepickerSubmit = () => {
   nextTick(() => {
-    const selectDateButton = document.querySelector('.dp__action_select')
-    selectDateButton?.addEventListener('click', () => {
-      emit('submit', date.value)
-      emit('close')
-    })
-  })
+    const selectDateButton = document.querySelector(".dp__action_select");
+    selectDateButton?.addEventListener("click", () => {
+      emit("submit", finalDate.value);
+      emit("close");
+    });
+  });
+};
+
+watch(
+  finalDate,
+  (value) => {
+    const selectButton = document.querySelector(".dp__action_select");
+    if (!value[0] || !value[1]) selectButton?.classList.add("disabled");
+    else selectButton?.classList.remove("disabled");
+  },
+  { deep: true }
+);
+
+const createTabs = () => {
+  const tabs = document.createElement("div");
+  tabs.classList.add("dp__tabs", "not-active");
+  return tabs;
+};
+const createTabItem = (text: string, className?: string) => {
+  const tabItem = document.createElement("div");
+
+  className ? tabItem.classList.add("dp__tab_item", className) : tabItem.classList.add("dp__tab_item");
+  tabItem.textContent = text;
+  return tabItem;
+};
+const tabClickHandler = (event: Event, dates: [Date, Date], id:number) => {
+  event.stopPropagation();
+  //@ts-ignore
+  date.value = [undefined, undefined];
+  const tabItems = document.querySelectorAll(".dp__tab_item");
+  Array.from(tabItems).forEach((item) => item.classList.remove("active"));
+  (event.target as HTMLDivElement).classList.add("active");
+  const tabs = document.querySelector(".dp__tabs");
+  tabs?.classList.remove("not-active");
+  dateFromTabs.value = dates;
+};
+
+const dateTabs = () => {
+  if (datepicker.value) {
+    const calendare = document.querySelector(".dp__calendar");
+    if (calendare) {
+      const tabs = createTabs();
+      const monthTab = createTabItem("1 месяц", "active");
+      const threeMonthTab = createTabItem("3 месяца");
+      const yearTab = createTabItem("1 год");
+      tabs.append(monthTab, threeMonthTab, yearTab);
+      calendare.before(tabs);
+      let date1 = [new Date(), new Date()];
+      date1[0].setMonth(date1[1].getMonth() - 1);
+      let date2 = [new Date(), new Date()];
+      date2[0].setMonth(date2[1].getMonth() - 3);
+      let date3 = [new Date(), new Date()];
+      date3[0].setFullYear(date3[1].getFullYear() - 1);
+       //@ts-ignore
+      monthTab.addEventListener("click", (event) =>tabClickHandler(event, date1));
+       //@ts-ignore
+       threeMonthTab.addEventListener("click", (event) =>tabClickHandler(event, date2)); 
+       //@ts-ignore
+       yearTab.addEventListener("click", (event) =>tabClickHandler(event, date3));
+    }
+  }
+};
+
+const setPreview = () =>{
+  if (datepicker.value) {
+    const calendare = document.querySelector(".dp__calendar");
+    const preview = document.createElement("div");
+    preview.classList.add("dp__preview");
+    preview.textContent = getDateRangePreview(date.value);
+    calendare?.after(preview)
+  }
 }
 
-watch(() => date.value[1],(value) => {
-  const selectButton = document.querySelector('.dp__action_select')
-if(!value) 
-  selectButton?.classList.add('disabled')
-else
-selectButton?.classList.remove('disabled')
+watch(
+  () => props.isOpen,
+  (value) => {
+    if (value) {
+      datepicker.value?.openMenu();
+      nextTick(dateTabs);
+      nextTick(setPreview);
 
-}, {deep:true})
-
-watch(() => props.isOpen, (value) => {
-  if (value) {
-    datepicker.value?.openMenu()
+    }
   }
-})
+);
+
+watch(date, (value) => {
+  if(value[0] || value[1]) {
+    const tabs = document.querySelector(".dp__tabs");
+    tabs?.classList.add("not-active");
+  }
+}, {deep: true});
 </script>
 
 <style>
+
+.dp__preview {
+  @apply w-full text-center text-[17px] font-bold
+}
+.dp__tabs {
+  @apply grid grid-cols-3 bg-black rounded-[12px] mt-[-10px] mb-[10px] mx-[-4px];
+}
+
+.dp__tab_item {
+  @apply px-[22px] py-[12px]  text-[14px] rounded-[12px] font-bold flex justify-center items-center transition-all;
+}
+
+.dp__tab_item.active {
+  @apply text-black bg-white;
+}
+
+.dp__tabs.not-active .dp__tab_item.active {
+  @apply opacity-40;
+}
 .dp__instance_calendar {
-  @apply w-[360px] max-w-[95vw]
+  @apply w-[360px] max-w-[95vw];
 }
 
 .dp__calendar_header_item {
-  @apply capitalize font-bold
+  @apply capitalize font-bold;
 }
 
 .dp__arrow_top {
-  @apply hidden
+  @apply hidden;
 }
 
-.dp__input, .dp__input_wrap {
-  @apply hidden
+.dp__input,
+.dp__input_wrap {
+  @apply hidden;
 }
 
 .dp__range_between {
-  @apply border-none
+  @apply border-none;
 }
 
 .dp__cell_inner {
-  @apply flex-grow
+  @apply flex-grow;
 }
 
 .dp__calendar_item {
-  @apply flex
+  @apply flex;
 }
 
 .dp__month_year_wrap {
-  @apply justify-center gap-[5px]
+  @apply justify-center gap-[5px];
 }
 
 .dp__month_year_select {
   @apply w-fit text-[18px] font-bold transition-all
-  /* @apply justify-end */
+  /* @apply justify-end */;
 }
 
 .dp__action_row {
-  @apply flex-col gap-[25px] w-full
+  @apply flex-col gap-[25px] w-full;
 }
 
 .dp__action_buttons {
-  @apply flex-col-reverse justify-center m-auto w-full max-w-[290px] gap-[7px] mt-[10px] mb-[30px]
+  @apply flex-col-reverse justify-center m-auto w-full max-w-[290px] gap-[7px] mt-[10px] mb-[30px];
 }
 
 .dp__action_button {
-  @apply w-full bg-white h-[40px] text-[14px] font-bold rounded-[12px] text-center text-dark justify-center
+  @apply w-full bg-white h-[40px] text-[14px] font-bold rounded-[12px] text-center text-dark justify-center;
 }
 
 .dp__action_cancel {
-  @apply opacity-30 
+  @apply opacity-30;
 }
 
-
 .dp__cell_offset {
-  @apply pointer-events-none
+  @apply pointer-events-none;
+}
+.dp__month_year_select {
+  @apply pointer-events-none;
 }
 
 :root {
   /*General*/
-  --dp-font-family: 'SF-Pro-Display', sans-serif;
+  --dp-font-family: "SF-Pro-Display", sans-serif;
   --dp-border-radius: 10px;
   /*Configurable border-radius*/
   --dp-cell-border-radius: 50px;
@@ -204,21 +332,21 @@ watch(() => props.isOpen, (value) => {
   /*Transitions*/
   --dp-animation-duration: 0.1s;
   /*Transition duration*/
-  --dp-menu-appear-transition-timing: cubic-bezier(.4, 0, 1, 1);
+  --dp-menu-appear-transition-timing: cubic-bezier(0.4, 0, 1, 1);
   /*Timing on menu appear animation*/
   --dp-transition-timing: ease-out;
   /*Timing on slide animations*/
 }
 
 .dp__theme_dark {
-  --dp-background-color: #2C2C2D;
+  --dp-background-color: #2c2c2d;
   --dp-text-color: #fff;
   --dp-hover-color: #484848;
   --dp-hover-text-color: #fff;
   --dp-hover-icon-color: #959595;
   --dp-primary-color: #fff;
   --dp-primary-disabled-color: #fff;
-  --dp-primary-text-color: #1C1C1C;
+  --dp-primary-text-color: #1c1c1c;
   --dp-secondary-color: #656565;
   --dp-border-color: #2d2d2d;
   --dp-menu-border-color: #2d2d2d;
@@ -236,7 +364,7 @@ watch(() => props.isOpen, (value) => {
   --dp-tooltip-color: #3e3e3e;
   --dp-highlight-color: rgb(0 92 178 / 20%);
   --dp-range-between-dates-background-color: #fff;
-  --dp-range-between-dates-text-color: #1C1C1C;
+  --dp-range-between-dates-text-color: #1c1c1c;
   --dp-range-between-border-color: var(--dp-hover-color, #fff);
 }
 </style>

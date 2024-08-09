@@ -28,7 +28,7 @@
         </div>
       </div>
       <div>
-        <ButtonMain :to="'/referral-program/withdrawal'" :class="{ 'disabled': balance < 100 }">Вывод средств
+        <ButtonMain :to="'/referral-program/withdrawal'" :class="{ 'disabled': !balanceAndLink?.output_status }">Вывод средств
         </ButtonMain>
         <TextBlock class="pl-0">
           <TextLight>Минимальная сумма вывода 100 USDT.</TextLight>
@@ -66,8 +66,9 @@ const currencyInfo = {
   iconUrl: '/img/svg/usdt.svg',
   network: 'TRC-20'
 }
+
 const userStore = useMyUserStore()
-const { balanceAndLink, wallets, history } = storeToRefs(userStore)
+const { balanceAndLink, wallets, history, userId } = storeToRefs(userStore)
 
 const balance = computed(() => useRoundAmout(balanceAndLink.value?.profit_not_paid || 0, 3))
 const balanceAllTime = computed(() => useRoundAmout(balanceAndLink.value?.profit_all_time || 0, 3))
@@ -81,6 +82,16 @@ const copyLink = () => {
       tooltipTimeoutId.value = setTimeout(() => { isLinkTooltipOpen.value = false }, 2000)
     })
 }
+
+onMounted(() => {
+  if (userId.value)
+  userStore.fetchData(userId.value)
+})
+watch(userId, (value) => {
+  if (value) {
+    userStore.fetchData(value)
+  }
+})
 </script>
 
 <style></style>
