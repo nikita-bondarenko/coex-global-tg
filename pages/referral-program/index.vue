@@ -116,10 +116,14 @@ const showCopyMessage = () => {
 }
 
 const copyLink = () => {
+  console.log('navigator.clipboard exist')
+  console.log('Referral link is ',balanceAndLink.value?.ref_link)
+
   if (!balanceAndLink.value?.ref_link) {
     return console.error("Referral link is not defined")
   }
     if (navigator.clipboard) {
+      console.log('navigator.clipboard exist')
       navigator.clipboard
         .writeText(balanceAndLink.value?.ref_link)
         .then(() => {
@@ -130,6 +134,8 @@ const copyLink = () => {
           console.error("Ошибка при копировании текста: ", err);
         });
     } else {
+      console.log('navigator.clipboard not exist')
+
       // Альтернативный метод для старых браузеров
      fallbackCopyText();
     }
