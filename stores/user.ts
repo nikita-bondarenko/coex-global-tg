@@ -28,6 +28,15 @@ export const useMyUserStore = defineStore({
     history: null as Transaction[] | null,
   }),
   actions: {
+    sendRefLink() {
+      if (!this.userId) throw Error("userId is not defined")
+      return $fetch(BASE_URL + "send-ref-link/", {
+        method: "POST",
+        body: {
+          user_id: this.userId,
+        },
+      });
+    },
     setUserId(id: number) {
       this.userId = id;
     },

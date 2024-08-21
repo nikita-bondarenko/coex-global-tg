@@ -78,10 +78,22 @@
           <SvgCopy></SvgCopy>
         </ButtonMain>
         <BlockCommon
-          :class="{ 'opacity-100': isLinkTooltipOpen }"
+          :class="{
+            'opacity-100': isLinkSuccessTooltipOpen || isLinkFailedTooltipOpen,
+          }"
           class="absolute bottom-[50%] left-[50%] translate-x-[-50%] translate-y-[50%] transition-opacity opacity-0 pointer-events-none px-[12px] py-[6px]"
         >
-          <TextLight>Текст скопирован</TextLight>
+          <TextLight
+            v-if="isLinkSuccessTooltipOpen"
+            class="w-[200px] text-center"
+            >Ссылка скопирована в&nbsp;буфер обмена
+            и&nbsp;отправленав&nbsp;чат</TextLight
+          >
+          <TextLight v-else class="w-[200px] text-center"
+            >{{
+              `Повторное получение ссылки возможно через ${linkButtonBlockedTime} секунд`
+            }}
+          </TextLight>
         </BlockCommon>
       </div>
     </BlockBody>
@@ -104,45 +116,75 @@ const balance = computed(() =>
 const balanceAllTime = computed(() =>
   useRoundAmout(balanceAndLink.value?.profit_all_time || 0, 3)
 );
-const isLinkTooltipOpen = ref(false);
+const isLinkSuccessTooltipOpen = ref(false);
+const isLinkFailedTooltipOpen = ref(false);
+
+const isLinkButtonBlocked = ref(false);
+const linkButtonBlockedTime = ref(0);
 const tooltipTimeoutId = ref<any>("");
 
 const showCopyMessage = () => {
   clearTimeout(tooltipTimeoutId.value);
-      isLinkTooltipOpen.value = true;
-      tooltipTimeoutId.value = setTimeout(() => {
-        isLinkTooltipOpen.value = false;
-      }, 2000);
-}
+  isLinkFailedTooltipOpen.value = false;
+  isLinkSuccessTooltipOpen.value = true;
+  tooltipTimeoutId.value = setTimeout(() => {
+    isLinkSuccessTooltipOpen.value = false;
+  }, 4000);
+
+  linkButtonBlockedTime.value = 60;
+  isLinkButtonBlocked.value = true;
+  const intervalId = setInterval(() => {
+    linkButtonBlockedTime.value--;
+  }, 1000);
+  setTimeout(() => {
+    isLinkButtonBlocked.value = false;
+    clearInterval(intervalId);
+  }, 60000);
+};
+
+const showFailedMessage = () => {
+  isLinkSuccessTooltipOpen.value = false;
+  isLinkFailedTooltipOpen.value = true;
+  tooltipTimeoutId.value = setTimeout(() => {
+    isLinkFailedTooltipOpen.value = false;
+  }, 4000);
+};
 
 const copyLink = () => {
-  console.log('navigator.clipboard exist')
-  console.log('Referral link is ',balanceAndLink.value?.ref_link)
-
-  if (!balanceAndLink.value?.ref_link) {
-    return console.error("Referral link is not defined")
+  if (isLinkButtonBlocked.value) {
+    showFailedMessage();
+    return;
   }
-    if (navigator.clipboard) {
-      console.log('navigator.clipboard exist')
-      navigator.clipboard
-        .writeText(balanceAndLink.value?.ref_link)
-        .then(() => {
-          console.log("Текст скопирован в буфер обмена!");
-          showCopyMessage()
-        })
-        .catch((err) => {
-          console.error("Ошибка при копировании текста: ", err);
-        });
-    } else {
-      console.log('navigator.clipboard not exist')
 
-      // Альтернативный метод для старых браузеров
-     fallbackCopyText();
-    }
+  try {
+    userStore.sendRefLink();
+  } catch (e) {
+    console.error(e);
+  }
+  if (!balanceAndLink.value?.ref_link) {
+    return console.error("Referral link is not defined");
+  }
+  if (navigator.clipboard) {
+    console.log("navigator.clipboard exist");
+    navigator.clipboard
+      .writeText(balanceAndLink.value?.ref_link)
+      .then(() => {
+        console.log("Текст скопирован в буфер обмена!");
+        showCopyMessage();
+      })
+      .catch((err) => {
+        console.error("Ошибка при копировании текста: ", err);
+      });
+  } else {
+    console.log("navigator.clipboard not exist");
+
+    // Альтернативный метод для старых браузеров
+    fallbackCopyText();
+  }
 };
 function fallbackCopyText() {
   if (!balanceAndLink.value?.ref_link) {
-    return console.error("Referral link is not defined")
+    return console.error("Referral link is not defined");
   }
   const textArea = document.createElement("textarea");
   textArea.value = balanceAndLink.value?.ref_link;
@@ -151,7 +193,7 @@ function fallbackCopyText() {
   try {
     document.execCommand("copy");
     console.log("Текст скопирован в буфер обмена!");
-    showCopyMessage()
+    showCopyMessage();
   } catch (err) {
     console.error("Ошибка при копировании текста: ", err);
   }
