@@ -24,13 +24,14 @@
         </template>
       </DynamicCalculator>
       <ButtonMain @click="sendOrder" class="pointer-events-auto" to="/order/accepted">Оставить заявку</ButtonMain>
-      <div>
-        <TextInfo class="max-w-[200px] mb-[10px]">Пожалуйста, проверьте введённую вами информацию
+      <ButtonSecondary @click="closeApp">Перейти в чат с оператором</ButtonSecondary>
+      <TextInfo class="max-w-[200px] mb-[10px]">Пожалуйста, проверьте введённую вами информацию
         </TextInfo>
         <TextInfo class="max-w-[320px]">При закрытии приложения выставленные условия по&nbsp;сделке не
           сохраняются
         </TextInfo>
-      </div>
+        <TextInfo class="max-w-[320px]">Фиксация цены происходит в&nbsp;момент отправки клиентом тезера или при передаче наличных средств в&nbsp;офисе обменника
+        </TextInfo>
     </BlockBody>
   </PageBox>
 </template>

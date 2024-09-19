@@ -33,7 +33,7 @@
     </main>
     <main v-else class="max-w-[390px] p-[16px] pb-[32px] mx-auto">
         <TextBlock>
-            <TextNormal>Произошла ошибка. Пожалуйста, откройте приложение заново.</TextNormal>
+            <TextNormal>Произошла ошибка при получении ID вашего Telegram-профиля. Пожалуйста, откройте приложение заново.</TextNormal>
         </TextBlock>
     </main>
 

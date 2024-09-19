@@ -19,6 +19,11 @@ export type Wallet = {
   withdrawal_method: string;
 };
 
+export type UserInfo = {
+  status_ref:	boolean;
+  personal_manager:	string;
+  }
+
 export const useMyUserStore = defineStore({
   id: "myUserStore",
   state: () => ({
@@ -26,6 +31,8 @@ export const useMyUserStore = defineStore({
     balanceAndLink: null as BalanceAndLink | null,
     wallets: null as Wallet[] | null,
     history: null as Transaction[] | null,
+    userInfo: null as UserInfo | null,
+    VIP: null as boolean | null
   }),
   actions: {
     sendRefLink() {
@@ -41,6 +48,7 @@ export const useMyUserStore = defineStore({
       this.userId = id;
     },
     async fetchData(userId: number) {
+      const userInfo = () => $fetch(BASE_URL + `get-info-user/?user_id=${userId}`);
       const linkAndBalance = () =>
         $fetch(BASE_URL + "info-ref-user/", {
           method: "POST",
@@ -64,17 +72,22 @@ export const useMyUserStore = defineStore({
           },
         });
       //@ts-ignore
-      const [balanceAndLink, history, wallets]: [
+      const [userData, balanceAndLink, history, wallets]: [
+        UserInfo,
         BalanceAndLink,
         Transaction[],
         Wallet[]
       ] = await Promise.all([
+        userInfo(),
         linkAndBalance(),
         lastTransactions(),
         walletsFetching(),
       ]);
-      (this.balanceAndLink = balanceAndLink), (this.wallets = wallets);
+      this.balanceAndLink = balanceAndLink ;
+      this.wallets = wallets;
       this.history = history;
+      this.userInfo = userData;
+      this.VIP = !!userData.personal_manager
       const referralStore = useMyReferralStore();
       const { withdrawalAmount } = storeToRefs(referralStore);
       withdrawalAmount.value = useRoundAmout(balanceAndLink.profit_not_paid, 2);
