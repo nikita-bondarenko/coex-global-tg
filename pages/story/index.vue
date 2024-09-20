@@ -28,6 +28,7 @@ watch(() => selectedCity.value, (value) => {
     selectedStoryCurrency.value = null
   }
 }, { deep: true, immediate: true })
+export type OrderStatusType = "Проведена" | "Отменена" | "Новая"
 export type OrderInfo = {
   "id": number,
   "created_at": string,
@@ -36,7 +37,8 @@ export type OrderInfo = {
   "amount_receive": number,
   "currency_receive": string,
   "country": string,
-  "city": string
+  "city": string,
+  "status_app": OrderStatusType
 }
 const userStore = useMyUserStore()
 const {userId} = storeToRefs(userStore)
@@ -66,7 +68,6 @@ if (currentStoryTime.value) {
 }
 filteredStory = filteredStory.sort((a,b) => a.created_at >b.created_at ? -1 : 1 )
 const isFilteredStoryEmpty = !filteredStory || filteredStory.length === 0
-
 const cancelHandler = () => {
   navigateTo('/')
 }

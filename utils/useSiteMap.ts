@@ -89,6 +89,11 @@ const routes: Route[] = [
     title:'Мои кошельки',
     path: '/referral-program/withdrawal/wallet',
   },
+  {
+    title:'Зарабатывай вместе с COEX',
+    path: '/earn-together',
+  },
+  
 ]
 
 export default () => {

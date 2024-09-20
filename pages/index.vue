@@ -2,12 +2,12 @@
   <PageBox>
     <div class="flex flex-col gap-[20px]">
       <img
-        class="w-full mb-[20px] rounded-[10px]"
-        src="/img/webp/bot.webp"
+        class="w-full rounded-[10px]"
+        src="/img/webp/global-mobile.webp"
         alt="Логотип"
       />
       <div class="max-w-[200px] mx-auto">
-        <TextHeading class="text-center mb-[5px]">COEX Exchange</TextHeading>
+        <TextHeading class="text-center mb-[5px]">COEX Global</TextHeading>
         <TextLight class="text-center"
           >Покупка и продажа криптовалюты по выгодному курсу
         </TextLight>
@@ -55,6 +55,9 @@ type NavGroup = {
   remark?: string;
 };
 
+const store = useMyUserStore();
+const { VIP, userInfo } = storeToRefs(store);
+
 const pageContent: NavGroup[] = [
   { buttons: [{ text: "Актуальные курсы", link: "/rates" }] },
   {
@@ -76,20 +79,22 @@ const pageContent: NavGroup[] = [
   {
     title: "Дополнительно",
     buttons: [
-      { text: "FAQ", link: "/faq" },
-      {
+    userInfo.value?.status_ref ? {
         text: "Реферальная программа",
         link: "/referral-program",
+      } : {
+        text: "Зарабатывай вместе с COEX",
+        link: "/earn-together",
       },
+      { text: "FAQ", link: "/faq" },
+
     ],
   },
 ];
 
-const store = useMyUserStore();
-const { VIP, userInfo } = storeToRefs(store);
+
 
 const clickPersonalManager = () => {
-  console.log('hi')
   window.location.replace(userInfo.value?.personal_manager || '')
 };
 </script>

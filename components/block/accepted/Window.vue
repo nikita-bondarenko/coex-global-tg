@@ -11,9 +11,7 @@
       <slot name="order-info"></slot>
 
     </BlockAcceptedDevided>
-    <slot class="" name="chat-button"></slot>
-    <slot name="menu-button"></slot>
-
+    <slot name="buttons"></slot>
   </BlockCommon>
 </template>
 
