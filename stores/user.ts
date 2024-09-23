@@ -87,6 +87,7 @@ export const useMyUserStore = defineStore({
       this.wallets = wallets;
       this.history = history;
       this.userInfo = userData;
+      console.log(userData)
       this.VIP = !!userData.personal_manager
       const referralStore = useMyReferralStore();
       const { withdrawalAmount } = storeToRefs(referralStore);

@@ -58,7 +58,7 @@ type NavGroup = {
 const store = useMyUserStore();
 const { VIP, userInfo } = storeToRefs(store);
 
-const pageContent: NavGroup[] = [
+const pageContent: NavGroup[] = reactive([
   { buttons: [{ text: "Актуальные курсы", link: "/rates" }] },
   {
     title: "Операции",
@@ -79,23 +79,36 @@ const pageContent: NavGroup[] = [
   {
     title: "Дополнительно",
     buttons: [
-    userInfo.value?.status_ref ? {
-        text: "Реферальная программа",
-        link: "/referral-program",
-      } : {
+      {
         text: "Зарабатывай вместе с COEX",
         link: "/earn-together",
       },
       { text: "FAQ", link: "/faq" },
-
     ],
   },
-];
+]);
 
-
+watch(
+  () => userInfo.value,
+  (value) => {
+    if (value && value.status_ref) {
+      pageContent[pageContent.length - 1] = {
+        title: "Дополнительно",
+        buttons: [
+          {
+            text: "Реферальная программа",
+            link: "/referral-program",
+          },
+          { text: "FAQ", link: "/faq" },
+        ],
+      };
+    }
+  },
+  { immediate: true }
+);
 
 const clickPersonalManager = () => {
-  window.location.replace(userInfo.value?.personal_manager || '')
+  window.location.replace(userInfo.value?.personal_manager || "");
 };
 </script>
 

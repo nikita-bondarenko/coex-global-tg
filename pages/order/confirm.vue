@@ -23,8 +23,8 @@
           </DynamicCalculatorInput>
         </template>
       </DynamicCalculator>
-      <ButtonMain @click="sendOrder" class="pointer-events-auto" to="/order/accepted">Оставить заявку</ButtonMain>
-      <ButtonSecondary class="pointer-events-auto mt-[-10px]" @click="closeApp">Перейти в чат с оператором</ButtonSecondary>
+      <ButtonMain @click="sendOrder(isGoingToSave)" class="pointer-events-auto" to="/order/accepted">Оставить заявку</ButtonMain>
+      <ButtonSecondary class="pointer-events-auto mt-[-10px]" @click="callOperator">Перейти в чат с оператором</ButtonSecondary>
       <ButtonOption class="pointer-events-auto"  @click="saveStoryButtonClick()" 
     :is-first-item="true" :is-last-item="true" :is-current="isGoingToSave">
     Хотите сохранить историю по сделке?
@@ -60,26 +60,6 @@ const isGoingToSave = ref(true)
 const saveStoryButtonClick = () => {
 isGoingToSave.value = !isGoingToSave.value
 }
-const sendOrder = async () => {
-  const userStore = useMyUserStore()
-  const { userId } = storeToRefs(userStore)
-  const res = await $fetch(BASE_URL + 'prefill/create/', {
-    method: "POST",
-    body: {
-      "save_status": isGoingToSave.value,
-      "user_id": userId.value,
-      "country": selectedCountry?.value?.name,
-      "city": selectedCity?.value?.name,
-      "currency_give": givenCurrency?.value?.name,
-      "currency_receive": gotCurrency?.value?.name,
-      "amount_give": givenCurrencyAmount?.value,
-      "amount_receive": gotCurrencyAmount?.value,
-      "rate_give": givenCurrency?.value?.ask,
-      "rate_receive": gotCurrency?.value?.bid,
-    }
-  })
-}
-
 
 
 </script>

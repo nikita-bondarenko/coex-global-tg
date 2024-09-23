@@ -37,8 +37,8 @@ export const useMyExchangeStore = defineStore({
     firstGotCurrency: (state) => state.selectedCity?.currencies.find(currency => {
       return (state.givenCurrency?.crypto !== currency.crypto) && !!currency.bid
     }),
-    givenCurrencyOptions: (state) => state.selectedCity?.currencies.filter(currency => currency.ask).map(currency => ({ name: currency.name })),
-    gotCurrencyOptions: (state) => state.selectedCity?.currencies.filter(currency => (currency.crypto !== state.givenCurrency?.crypto) && currency.bid).map(currency => ({ name: currency.name })),
+    givenCurrencyOptions: (state) => state.selectedCity?.currencies.filter(currency => currency.ask).map(currency => ({ name: currency.name })).sort((a,b)=> state.selectedCountry?.name !== "Россия" && b.name === 'USD' ? 1 : -1 ),
+    gotCurrencyOptions: (state) => state.selectedCity?.currencies.filter(currency => (currency.crypto !== state.givenCurrency?.crypto) && currency.bid).map(currency => ({ name: currency.name })).sort((a,b)=> state.selectedCountry?.name !== "Россия" && b.name === 'USD' ? 1 : -1 ),
     currentStoryTime: (state) => state.selectedStoryTime || useStoryTimeOptions()[0],
     currentStoryCurrency: (state) => state.selectedStoryCurrency || state.selectedCity?.currencies[0],
 

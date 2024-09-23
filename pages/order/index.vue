@@ -28,7 +28,7 @@
         </template>
       </DynamicCalculator>
       <ButtonMain :class="{ 'disabled': !selectedCity }" to="/order/confirm">Далее</ButtonMain>
-      <ButtonSecondary class=" mt-[-10px]" @click="closeApp">Перейти в чат с оператором</ButtonSecondary>
+      <ButtonSecondary class=" mt-[-10px]" @click="callOperator">Перейти в чат с оператором</ButtonSecondary>
       <TextInfo class="max-w-[320px]">При закрытии приложения выставленные условия по&nbsp;сделке не сохраняются
       </TextInfo>
       <TextInfo class="max-w-[320px]">Фиксация цены происходит в&nbsp;момент отправки клиентом тезера или при передаче наличных средств в&nbsp;офисе обменника
@@ -44,7 +44,6 @@ const currencyComents = useCommentsForCurrency()
 
 const store = useMyExchangeStore()
 const { selectedCountry, selectedCity, firstGivenCurrency, firstGotCurrency, givenCurrency, gotCurrency, givenCurrencyAmount, gotCurrencyAmount } = storeToRefs(store)
-
 const givenCurrencyIcon = computed(() => iconRefs.find(ref => ref.currencyName === givenCurrency?.value?.name)?.iconUrl)
 const gotCurrencyIcon = computed(() => iconRefs.find(ref => ref.currencyName === gotCurrency?.value?.name)?.iconUrl)
 const givenCurrencyName = computed(() => givenCurrency?.value?.name)
@@ -109,6 +108,7 @@ watch(gotCurrencyAmount, (value) => {
 )
 
 watch(selectedCity, (value) => {
+  // console.log(value)
   if (!value) return
   givenCurrency.value = selectedCity.value?.currencies.find(currency => currency.name === givenCurrency.value?.name && !!currency.ask) || firstGivenCurrency.value || null
   gotCurrency.value = selectedCity.value?.currencies.find(currency => currency.name === gotCurrency.value?.name && !!currency.bid) || firstGotCurrency.value || null
@@ -130,6 +130,7 @@ watch(() => givenCurrency.value, (value) => {
     gotCurrencyAmount.value = newGotCurrencyAmount
   }
 }, { deep: true, immediate: true })
+
 
 
 </script>
