@@ -19,23 +19,18 @@
         <div class="flex flex-col gap-[10px]">
           <nav>
             <ButtonNav
-              @click.prevent="!button.link ? goToOperator() : ''"
-              :is-first-item="key === 0"
-              :is-last-item="key === buttonGroup.buttons.length - 1"
+            :class="{'mt-[10px]': !!button.isApart}"
+              @click.prevent="button.callback && button.callback()"
+              :is-first-item="key === 0 || !!button.isApart"
+              :is-last-item="
+                key === buttonGroup.buttons.length - 1 || !!button.isApart || !!buttonGroup.buttons[key + 1]?.isApart
+              "
               v-for="(button, key) in buttonGroup.buttons"
               :key="key"
               :to="button.link"
               >{{ button.text }}
             </ButtonNav>
           </nav>
-          <ButtonNav
-            :to="userInfo?.personal_manager"
-            v-if="index === 1 && VIP"
-            @click.prevent="clickPersonalManager"
-            :is-first-item="true"
-            :is-last-item="true"
-            >Связаться с личным менеджером
-          </ButtonNav>
         </div>
         <TextBlock>
           <TextLight>{{ buttonGroup.remark }}</TextLight>
@@ -51,6 +46,8 @@ type NavGroup = {
   buttons: {
     text: string;
     link: string | undefined;
+    callback?: () => void;
+    isApart?: boolean;
   }[];
   remark?: string;
 };
@@ -71,6 +68,8 @@ const pageContent: NavGroup[] = reactive([
       {
         text: "Вызов оператора",
         link: undefined,
+        callback: goToOperator,
+        isApart: true
       },
     ],
     remark:
@@ -106,10 +105,42 @@ watch(
   },
   { immediate: true }
 );
-
 const clickPersonalManager = () => {
+  
   window.location.replace(userInfo.value?.personal_manager || "");
 };
+watch(
+  () => VIP.value,
+  (value) => {
+    if (value) {
+      pageContent[1] = {
+        title: "Операции",
+        buttons: [
+          { text: "Начать обмен", link: "/order" },
+          {
+            text: "История обменов",
+            link: "/story",
+          },
+          {
+            text: "Связаться с личным менеджером",
+            link: undefined,
+            callback: clickPersonalManager,
+          },
+          {
+            text: "Вызов оператора",
+            link: undefined,
+            callback: goToOperator,
+            isApart: true
+          },
+        ],
+        remark:
+          "Вызов оператора переведёт вас на начальное окно чат бота “COEX Exchange Bot”.",
+      };
+    }
+  },  { immediate: true }
+);
+
+
 </script>
 
 <style></style>
